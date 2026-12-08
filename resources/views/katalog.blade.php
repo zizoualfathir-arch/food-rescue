@@ -329,7 +329,6 @@
         line-height: 1.4;
     }
 
-    /* Grid tombol filter sesuai revisi Figma */
     .fr-grid-2 {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -388,7 +387,6 @@
         border-color: #134e2b;
     }
 
-    /* Tombol Terapkan Filter outline putih sesuai revisi Figma */
     .fr-apply-btn {
         width: 100%;
         margin-top: 12px;
@@ -908,6 +906,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const waktuPills = Array.from(document.querySelectorAll('#fr-waktu-pills .fr-pill'));
     const searchInput = document.querySelector('input[name="q"]');
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const katParam = (urlParams.get('kategori') || '').trim();
+    if (katParam) {
+        catPills.forEach(btn => {
+            if (btn.dataset.cat.toLowerCase() === katParam.toLowerCase()) {
+                selectedCats.add(btn.dataset.cat);
+            }
+        });
+    }
+    const qParam = (urlParams.get('q') || '').trim();
+    if (qParam) {
+        searchQuery = qParam.toLowerCase();
+        if (searchInput && !searchInput.value) {
+            searchInput.value = qParam;
+        }
+    }
+
     function getHarga(p) {
         if (typeof p.harga_angka === 'number') return p.harga_angka;
         return parseInt(String(p.harga || '0').replace(/\D/g, ''), 10) || 0;
@@ -1173,7 +1188,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if (searchInput) {
-        searchQuery = searchInput.value.trim().toLowerCase();
+        if (!searchQuery) {
+            searchQuery = searchInput.value.trim().toLowerCase();
+        }
         searchInput.addEventListener('input', function (e) {
             searchQuery = e.target.value.trim().toLowerCase();
             currentPage = 1;

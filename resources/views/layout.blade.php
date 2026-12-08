@@ -19,7 +19,6 @@
             border-radius: 8px;
             display: block;
         }
-        /* Styling khusus tombol Login Admin agar serasi dengan navbar bawaan */
         .btn-admin-outline {
             display: inline-flex;
             align-items: center;
@@ -54,13 +53,13 @@
             <nav class="nav-links">
                 <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Beranda</a>
                 <a href="{{ url('/katalog') }}" class="{{ request()->is('katalog*') ? 'active' : '' }}">Katalog Pakan</a>
-                <a href="{{ url('/#cara-kerja') }}" onclick="const el = document.getElementById('cara-kerja'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); return false; }">Tentang Kami</a>
+                <a href="{{ url('/tentang-kami') }}" class="{{ request()->is('tentang-kami') ? 'active' : '' }}">Tentang Kami</a>
             </nav>
 
             <div class="nav-actions">
                 <form action="{{ url('/katalog') }}" method="GET" class="nav-search">
                     <span class="search-icon">🔍</span>
-                    <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
+                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari pakan, sayur afkir...">
                 </form>
                 <a href="{{ url('/#unduh-app') }}" onclick="const el = document.getElementById('unduh-app'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); return false; }" class="btn btn-primary-sm">Unduh Aplikasi</a>
                 <a href="{{ url('/admin/dashboard') }}" class="btn-admin-outline">
@@ -92,19 +91,20 @@
                 <h4>TAUTAN CEPAT</h4>
                 <ul>
                     <li><a href="{{ url('/') }}">Beranda</a></li>
-                    <li><a href="{{ url('/#cara-kerja') }}">Cara Kerja</a></li>
+                    <li><a href="{{ url('/tentang-kami#cara-kerja') }}">Cara Kerja</a></li>
                     <li><a href="{{ url('/katalog') }}">Katalog Pakan</a></li>
-                    <li><a href="{{ url('/#cara-kerja') }}">Tentang Kami</a></li>
+                    <li><a href="{{ url('/tentang-kami') }}">Tentang Kami</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
                 <h4>KATEGORI PAKAN</h4>
                 <ul>
-                    <li><a href="{{ url('/katalog') }}">Sayur &amp; Buah Afkir</a></li>
-                    <li><a href="{{ url('/katalog') }}">Ampas &amp; Hasil Olahan</a></li>
-                    <li><a href="{{ url('/katalog') }}">Roti &amp; Bakery</a></li>
-                    <li><a href="{{ url('/katalog') }}">Limbah Dapur</a></li>
+                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Sayur & Buah')) }}">Sayur &amp; Buah</a></li>
+                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Ampas')) }}">Ampas</a></li>
+                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Campuran')) }}">Campuran</a></li>
+                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Nasi & Dapur')) }}">Nasi &amp; Dapur</a></li>
+                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Roti Kering')) }}">Roti Kering</a></li>
                 </ul>
             </div>
 

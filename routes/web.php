@@ -78,3 +78,8 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::put('/admin/produk/{id}', [AdminController::class, 'updateProduk'])->name('admin.produk.update');
     Route::delete('/admin/produk/{id}', [AdminController::class, 'destroyProduk'])->name('admin.produk.destroy');
 });
+
+//tentang kami
+Route::get('/tentang-kami', function () {
+    return view('tentang-kami');
+});
