@@ -84,10 +84,19 @@
         text-decoration: none;
         font-weight: 500;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
 
     .fr-breadcrumb a:hover {
         color: #134e2b;
+    }
+
+    .fr-breadcrumb svg.lucide {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
     }
 
     .fr-breadcrumb .fr-current {
@@ -130,6 +139,19 @@
         color: #475569;
     }
 
+    .fr-sort-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .fr-sort-label svg.lucide {
+        width: 15px;
+        height: 15px;
+        color: #64748b;
+        flex-shrink: 0;
+    }
+
     .fr-sort-select {
         border: none;
         background: transparent;
@@ -150,8 +172,9 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 12px;
-        padding: 10px 14px;
-        margin-bottom: 18px;
+        padding: 11px 16px;
+        margin-bottom: 20px;
+        min-height: 44px;
     }
 
     .fr-active-tags {
@@ -185,11 +208,17 @@
         border: none;
         background: transparent;
         color: #134e2b;
-        font-weight: 700;
-        font-size: 14px;
-        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         padding: 0 2px;
         cursor: pointer;
+    }
+
+    .fr-chip button svg.lucide {
+        width: 13px;
+        height: 13px;
+        stroke-width: 2.4;
     }
 
     .fr-clear-btn {
@@ -202,6 +231,14 @@
         cursor: pointer;
         padding: 4px 8px;
         border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .fr-clear-btn svg.lucide {
+        width: 14px;
+        height: 14px;
     }
 
     .fr-clear-btn:hover {
@@ -225,17 +262,13 @@
     }
 
     .fr-sidebar-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 8px;
         padding-bottom: 14px;
         border-bottom: 1px solid #f1f5f9;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
     }
 
     .fr-sidebar-head h3 {
-        margin: 0 0 3px;
+        margin: 0 0 4px;
         font-size: 15px;
         font-weight: 700;
         color: #0f172a;
@@ -245,27 +278,11 @@
         margin: 0;
         font-size: 12px;
         color: #64748b;
-        line-height: 1.4;
-    }
-
-    .fr-reset-btn {
-        border: none;
-        background: transparent;
-        color: #15803d;
-        font-family: inherit;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        padding: 2px 4px;
-        flex-shrink: 0;
-    }
-
-    .fr-reset-btn:hover {
-        text-decoration: underline;
+        line-height: 1.45;
     }
 
     .fr-group {
-        padding: 12px 0;
+        padding: 14px 0;
         border-bottom: 1px solid #f1f5f9;
     }
 
@@ -280,7 +297,20 @@
         font-size: 13px;
         font-weight: 700;
         color: #1e293b;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
+    }
+
+    .fr-group-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .fr-group-label svg.lucide {
+        width: 15px;
+        height: 15px;
+        color: #134e2b;
+        flex-shrink: 0;
     }
 
     .fr-badge-count {
@@ -293,22 +323,29 @@
     }
 
     .fr-helper {
-        margin: 0 0 8px;
-        font-size: 11px;
+        margin: -4px 0 10px;
+        font-size: 11.5px;
         color: #64748b;
-        line-height: 1.35;
+        line-height: 1.4;
     }
 
-    .fr-pill-wrap {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
+    /* Grid tombol filter sesuai revisi Figma */
+    .fr-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
     }
 
-    .fr-pill-grid-3 {
+    .fr-grid-3 {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 7px;
+    }
+
+    .fr-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
     }
 
     .fr-pill {
@@ -316,9 +353,9 @@
         -webkit-appearance: none;
         background: #ffffff;
         color: #334155;
-        border: 1px solid #cbd5e1;
-        border-radius: 999px;
-        padding: 6px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 8px 6px;
         font-family: inherit;
         font-size: 11.5px;
         font-weight: 600;
@@ -326,6 +363,17 @@
         text-align: center;
         cursor: pointer;
         transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .fr-pill svg.lucide {
+        width: 12px;
+        height: 12px;
+        stroke-width: 2.5;
+        flex-shrink: 0;
     }
 
     .fr-pill:hover {
@@ -340,23 +388,37 @@
         border-color: #134e2b;
     }
 
+    /* Tombol Terapkan Filter outline putih sesuai revisi Figma */
     .fr-apply-btn {
         width: 100%;
-        margin-top: 14px;
-        padding: 11px 14px;
-        border: none;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
         border-radius: 10px;
-        background: #134e2b;
-        color: #ffffff;
+        background: #ffffff;
+        color: #1e293b;
         font-family: inherit;
         font-size: 13px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
-        transition: background 0.15s ease;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .fr-apply-btn svg.lucide {
+        width: 15px;
+        height: 15px;
+        color: #475569;
+        flex-shrink: 0;
     }
 
     .fr-apply-btn:hover {
-        background: #0e3a20;
+        border-color: #134e2b;
+        color: #134e2b;
+        background: #f0fdf4;
     }
 
     .fr-main {
@@ -442,6 +504,17 @@
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .fr-stock-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d97706;
+        display: inline-block;
     }
 
     .fr-card-title {
@@ -459,6 +532,16 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .fr-vendor svg.lucide {
+        width: 12px;
+        height: 12px;
+        color: #64748b;
+        flex-shrink: 0;
     }
 
     .fr-price-row {
@@ -473,26 +556,30 @@
     .fr-price {
         font-size: 15px;
         font-weight: 800;
-        color: #134e2b;
+        color: #0f172a;
     }
 
     .fr-unit {
-        font-size: 11px;
-        color: #64748b;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #475569;
     }
 
     .fr-old-price {
         font-size: 11px;
         color: #94a3b8;
         text-decoration: line-through;
+        margin-left: 2px;
     }
 
     .fr-detail-btn {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
         width: 100%;
-        text-align: center;
         padding: 8px 10px;
-        border-radius: 8px;
+        border-radius: 999px;
         background: #134e2b;
         color: #ffffff;
         font-size: 12.5px;
@@ -500,6 +587,11 @@
         text-decoration: none;
         cursor: pointer;
         transition: background 0.15s ease;
+    }
+
+    .fr-detail-btn svg.lucide {
+        width: 14px;
+        height: 14px;
     }
 
     .fr-detail-btn:hover {
@@ -546,6 +638,14 @@
         font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fr-page-btn svg.lucide {
+        width: 14px;
+        height: 14px;
     }
 
     .fr-page-btn:hover:not(:disabled) {
@@ -591,8 +691,8 @@
 
         <!-- Breadcrumb -->
         <div class="fr-breadcrumb">
-            <a href="{{ url('/') }}">🏠 Beranda</a>
-            <span>›</span>
+            <a href="{{ url('/') }}"><i data-lucide="home"></i> Beranda</a>
+            <i data-lucide="chevron-right"></i>
             <span class="fr-current">Katalog Pakan</span>
         </div>
 
@@ -606,7 +706,7 @@
                 </p>
             </div>
             <div class="fr-sort-box">
-                <span>⇅ Urutkan:</span>
+                <span class="fr-sort-label"><i data-lucide="arrow-up-down"></i> Urutkan:</span>
                 <select class="fr-sort-select" id="fr-sort-select">
                     <option value="newest">Terbaru Diunggah</option>
                     <option value="asc">Harga Termurah</option>
@@ -616,12 +716,14 @@
         </div>
 
         <!-- Filter Aktif Bar -->
-        <div class="fr-active-bar" id="fr-active-bar" style="display:none;">
+        <div class="fr-active-bar" id="fr-active-bar">
             <div class="fr-active-tags">
                 <span class="fr-filter-label">FILTER AKTIF:</span>
                 <span id="fr-filter-chips" style="display:contents;"></span>
             </div>
-            <button type="button" class="fr-clear-btn" id="fr-clear-filter-btn">🗑 Hapus Semua Filter</button>
+            <button type="button" class="fr-clear-btn" id="fr-clear-filter-btn" style="display:none;">
+                <i data-lucide="trash-2"></i> Hapus Semua Filter
+            </button>
         </div>
 
         <!-- Layout Grid: Sidebar Kiri + Produk Kanan -->
@@ -634,16 +736,15 @@
                         <h3>Filter Pakan &amp; Radius</h3>
                         <p>Sesuaikan pencarian dengan kebutuhan ternak Anda</p>
                     </div>
-                    <button type="button" class="fr-reset-btn" id="fr-reset-btn">Reset</button>
                 </div>
 
                 <!-- Kategori Pakan -->
                 <div class="fr-group">
                     <div class="fr-group-title">
-                        <span>❖ Kategori Pakan</span>
+                        <span class="fr-group-label"><i data-lucide="layout-grid"></i> Kategori Pakan</span>
                         <span class="fr-badge-count" id="fr-cat-badge" style="display:none;">0 Dipilih</span>
                     </div>
-                    <div class="fr-pill-wrap" id="fr-cat-pills">
+                    <div class="fr-grid-2" id="fr-cat-pills">
                         <button type="button" class="fr-pill" data-cat="Ampas">Ampas</button>
                         <button type="button" class="fr-pill" data-cat="Sayur &amp; Buah">Sayur &amp; Buah</button>
                         <button type="button" class="fr-pill" data-cat="Nasi &amp; Dapur">Nasi &amp; Dapur</button>
@@ -655,24 +756,24 @@
                 <!-- Radius Jarak -->
                 <div class="fr-group">
                     <div class="fr-group-title">
-                        <span>◎ Radius Jarak Maksimal</span>
+                        <span class="fr-group-label"><i data-lucide="locate-fixed"></i> Radius Jarak Maksimal</span>
                     </div>
                     <p class="fr-helper">Pilih radius dari lokasi Anda (Bandar Lampung)</p>
-                    <div class="fr-pill-wrap" id="fr-radius-pills">
-                        <button type="button" class="fr-pill" data-radius="lt3">&lt; 3km</button>
-                        <button type="button" class="fr-pill" data-radius="5">5km</button>
-                        <button type="button" class="fr-pill" data-radius="10">10km</button>
-                        <button type="button" class="fr-pill" data-radius="15">15km</button>
-                        <button type="button" class="fr-pill" data-radius="gt20">&gt; 20km</button>
+                    <div class="fr-grid-3" id="fr-radius-pills">
+                        <button type="button" class="fr-pill" data-radius="lt3" data-label="&lt; 3km">&lt; 3km</button>
+                        <button type="button" class="fr-pill" data-radius="5" data-label="5km">5km</button>
+                        <button type="button" class="fr-pill" data-radius="10" data-label="10km">10km</button>
+                        <button type="button" class="fr-pill" data-radius="15" data-label="15km">15km</button>
+                        <button type="button" class="fr-pill" data-radius="gt20" data-label="&gt; 20km">&gt; 20km</button>
                     </div>
                 </div>
 
                 <!-- Tipe Biaya -->
                 <div class="fr-group">
                     <div class="fr-group-title">
-                        <span>🏷 Tipe Biaya / Status Pakan</span>
+                        <span class="fr-group-label"><i data-lucide="tag"></i> Tipe Biaya / Status Pakan</span>
                     </div>
-                    <div class="fr-pill-wrap" id="fr-biaya-pills">
+                    <div class="fr-grid-3" id="fr-biaya-pills">
                         <button type="button" class="fr-pill is-active" data-biaya="Semua">Semua</button>
                         <button type="button" class="fr-pill" data-biaya="Murah">Murah</button>
                         <button type="button" class="fr-pill" data-biaya="Donasi Gratis">Donasi Gratis</button>
@@ -682,9 +783,9 @@
                 <!-- Waktu Siap Ambil -->
                 <div class="fr-group">
                     <div class="fr-group-title">
-                        <span>🕒 Waktu Siap Ambil</span>
+                        <span class="fr-group-label"><i data-lucide="clock"></i> Waktu Siap Ambil</span>
                     </div>
-                    <div class="fr-pill-wrap" id="fr-waktu-pills">
+                    <div class="fr-grid-4" id="fr-waktu-pills">
                         <button type="button" class="fr-pill is-active" data-waktu="Semua">Semua</button>
                         <button type="button" class="fr-pill" data-waktu="Pagi">Pagi</button>
                         <button type="button" class="fr-pill" data-waktu="Siang">Siang</button>
@@ -693,7 +794,8 @@
                 </div>
 
                 <button type="button" class="fr-apply-btn" id="fr-apply-btn">
-                    ☰ Terapkan Filter ({{ count($products) }} Hasil Ditemukan)
+                    <i data-lucide="sliders-horizontal"></i>
+                    <span>Terapkan Filter</span>
                 </button>
             </aside>
 
@@ -714,11 +816,11 @@
                             <div class="fr-body">
                                 <div class="fr-meta">
                                     <span class="fr-cat">{{ $product['kategori'] }}</span>
-                                    <span class="fr-stock">● {{ $product['sisa'] }}</span>
+                                    <span class="fr-stock"><span class="fr-stock-dot"></span> {{ $product['sisa'] }}</span>
                                 </div>
 
                                 <h3 class="fr-card-title">{{ $product['nama'] }}</h3>
-                                <p class="fr-vendor">{{ $product['lokasi'] }}</p>
+                                <p class="fr-vendor"><i data-lucide="store"></i> {{ $product['lokasi'] }}</p>
 
                                 <div class="fr-price-row">
                                     <span class="fr-price">{{ $product['harga'] }}</span>
@@ -730,7 +832,9 @@
                                     @endif
                                 </div>
 
-                                <a href="{{ $product['url'] }}" class="fr-detail-btn">Detail →</a>
+                                <a href="{{ $product['url'] }}" class="fr-detail-btn">
+                                    Detail <i data-lucide="arrow-right"></i>
+                                </a>
                             </div>
                         </article>
                     @endforeach
@@ -743,9 +847,13 @@
                 <div class="fr-pagination" id="fr-pagination">
                     <p id="fr-page-info" style="margin:0;">Menampilkan halaman <strong>1</strong> dari <strong>1</strong></p>
                     <div class="fr-page-btns" id="fr-page-btns">
-                        <button type="button" class="fr-page-btn" id="fr-prev-page" disabled>‹</button>
+                        <button type="button" class="fr-page-btn" id="fr-prev-page" disabled>
+                            <i data-lucide="chevron-left"></i>
+                        </button>
                         <button type="button" class="fr-page-btn is-active" data-page="1">1</button>
-                        <button type="button" class="fr-page-btn" id="fr-next-page" disabled>›</button>
+                        <button type="button" class="fr-page-btn" id="fr-next-page" disabled>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -754,8 +862,15 @@
     </div>
 </section>
 
+<script src="https://unpkg.com/lucide@latest"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    function refreshIcons() {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    }
+
     const products = @json($products);
     const perPage = 12;
 
@@ -807,7 +922,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const closeBtn = document.createElement('button');
         closeBtn.type = 'button';
         closeBtn.setAttribute('aria-label', 'Hapus filter ' + label);
-        closeBtn.textContent = '×';
+        closeBtn.innerHTML = '<i data-lucide="x"></i>';
         closeBtn.addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
@@ -825,7 +940,13 @@ document.addEventListener('DOMContentLoaded', function () {
             const catName = btn.dataset.cat;
             const active = selectedCats.has(catName);
             btn.classList.toggle('is-active', active);
-            btn.textContent = (active ? '✓ ' : '') + catName;
+            btn.innerHTML = '';
+            if (active) {
+                const ico = document.createElement('i');
+                ico.setAttribute('data-lucide', 'check');
+                btn.appendChild(ico);
+            }
+            btn.appendChild(document.createTextNode(catName));
         });
 
         const badge = document.getElementById('fr-cat-badge');
@@ -840,8 +961,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const rKey = btn.dataset.radius;
             const active = selectedRadius === rKey;
             btn.classList.toggle('is-active', active);
-            const rawLabel = btn.textContent.replace(/^✓\s*/, '').trim();
-            btn.textContent = (active ? '✓ ' : '') + rawLabel;
+            const rawLabel = btn.dataset.label || btn.textContent.trim();
+            btn.innerHTML = '';
+            if (active) {
+                const ico = document.createElement('i');
+                ico.setAttribute('data-lucide', 'check');
+                btn.appendChild(ico);
+            }
+            btn.appendChild(document.createTextNode(rawLabel));
         });
 
         biayaPills.forEach(btn => {
@@ -869,7 +996,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const hasAnyFilter = selectedCats.size > 0 || Boolean(selectedRadius) || selectedBiaya !== 'Semua' || selectedWaktu !== 'Semua';
-        document.getElementById('fr-active-bar').style.display = hasAnyFilter ? 'flex' : 'none';
+        document.getElementById('fr-clear-filter-btn').style.display = hasAnyFilter ? 'inline-flex' : 'none';
     }
 
     function renderPagination(totalPages) {
@@ -882,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const prevBtn = document.createElement('button');
         prevBtn.type = 'button';
         prevBtn.className = 'fr-page-btn';
-        prevBtn.textContent = '‹';
+        prevBtn.innerHTML = '<i data-lucide="chevron-left"></i>';
         prevBtn.disabled = currentPage <= 1;
         prevBtn.addEventListener('click', () => {
             if (currentPage > 1) {
@@ -907,7 +1034,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.className = 'fr-page-btn';
-        nextBtn.textContent = '›';
+        nextBtn.innerHTML = '<i data-lucide="chevron-right"></i>';
         nextBtn.disabled = currentPage >= totalPages;
         nextBtn.addEventListener('click', () => {
             if (currentPage < totalPages) {
@@ -979,11 +1106,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         document.getElementById('fr-shown-count').textContent = String(totalFiltered);
-        document.getElementById('fr-apply-btn').textContent = '☰ Terapkan Filter (' + totalFiltered + ' Hasil Ditemukan)';
         document.getElementById('fr-empty-state').style.display = totalFiltered === 0 ? 'block' : 'none';
 
         syncPillStates();
         renderPagination(totalPages);
+        refreshIcons();
     }
 
     function resetAll() {
@@ -1033,7 +1160,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    document.getElementById('fr-reset-btn').addEventListener('click', resetAll);
     document.getElementById('fr-clear-filter-btn').addEventListener('click', resetAll);
     document.getElementById('fr-apply-btn').addEventListener('click', function () {
         render();

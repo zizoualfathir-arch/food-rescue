@@ -60,7 +60,7 @@
     .hero-badge {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         background: rgba(255, 255, 255, 0.15);
         border: 1px solid rgba(255, 255, 255, 0.25);
         padding: 6px 14px;
@@ -70,6 +70,12 @@
         letter-spacing: 0.5px;
         text-transform: uppercase;
         margin-bottom: 18px;
+    }
+    .hero-badge svg.lucide {
+        width: 14px;
+        height: 14px;
+        color: #86efac;
+        flex-shrink: 0;
     }
     .hero-title {
         font-size: 42px;
@@ -104,6 +110,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
+    }
+    .btn-hero-white svg.lucide,
+    .btn-hero-glass svg.lucide {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
     .btn-hero-glass {
         background: rgba(255, 255, 255, 0.15);
@@ -140,12 +152,21 @@
         width: 48px;
         height: 48px;
         border-radius: 12px;
-        background: #F0FDF4;
+        background: #DCFCE7;
+        color: #134E2B;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 24px;
         flex-shrink: 0;
+    }
+    .stat-icon.is-orange {
+        background: #FFF7ED;
+        color: #EA580C;
+    }
+    .stat-icon svg.lucide {
+        width: 23px;
+        height: 23px;
+        stroke-width: 2.1;
     }
     .stat-number {
         font-size: 24px;
@@ -181,6 +202,13 @@
         align-items: center;
         gap: 6px;
         margin-bottom: 6px;
+    }
+    .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #DC2626;
+        display: inline-block;
     }
     .section-title {
         font-size: 26px;
@@ -253,6 +281,15 @@
         font-size: 11px;
         color: #6B7280;
         margin-bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .product-loc svg.lucide {
+        width: 12px;
+        height: 12px;
+        color: #15803D;
+        flex-shrink: 0;
     }
     .product-price-row {
         margin-top: auto;
@@ -272,9 +309,11 @@
         text-decoration: line-through;
     }
     .btn-detail-card {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
         width: 100%;
-        text-align: center;
         background: #134E2B;
         color: #ffffff;
         font-size: 12px;
@@ -282,6 +321,19 @@
         padding: 7px 0;
         border-radius: 999px;
         text-decoration: none;
+    }
+    .btn-detail-card svg.lucide {
+        width: 13px;
+        height: 13px;
+    }
+    .empty-product-box {
+        padding: 36px 20px;
+        text-align: center;
+        background: #F8FAFC;
+        border: 1px solid #E5E7EB;
+        border-radius: 14px;
+        color: #6B7280;
+        font-size: 14px;
     }
 
     /* Cara Kerja Food Rescue */
@@ -316,7 +368,7 @@
         padding: 28px;
         position: relative;
         overflow: hidden;
-        min-height: 220px;
+        min-height: 225px;
         display: flex;
         flex-direction: column;
     }
@@ -330,14 +382,18 @@
         line-height: 1;
     }
     .step-icon-box {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
         border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 16px;
         margin-bottom: 18px;
+    }
+    .step-icon-box svg.lucide {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2.1;
     }
     .step-label {
         font-size: 10px;
@@ -360,6 +416,7 @@
     .step-pills {
         margin-top: auto;
         display: flex;
+        align-items: center;
         gap: 8px;
         flex-wrap: wrap;
     }
@@ -368,17 +425,55 @@
         font-weight: 600;
         padding: 4px 10px;
         border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    .step-progress-line {
+        flex: 1;
+        height: 1.5px;
+        background: #CBD5E1;
+        min-width: 20px;
     }
 
     /* Warna Variasi 6 Kartu Langkah */
     .step-dark-green { background: #134E2B; color: #ffffff; }
-    .step-dark-green .step-icon-box { background: rgba(255,255,255,0.15); }
+    .step-dark-green .step-icon-box { background: rgba(255,255,255,0.15); color: #ffffff; }
     .step-white { background: #ffffff; color: #111827; border: 1px solid #E5E7EB; }
-    .step-white .step-icon-box { background: #F0FDF4; color: #15803D; }
+    .step-white .step-icon-box { background: #DCFCE7; color: #134E2B; }
     .step-yellow { background: #FACC15; color: #111827; }
-    .step-yellow .step-icon-box { background: rgba(0,0,0,0.1); }
+    .step-yellow .step-icon-box { background: rgba(0,0,0,0.1); color: #111827; }
     .step-mint { background: #ECFDF5; color: #111827; border: 1px solid #D1FAE5; }
-    .step-mint .step-icon-box { background: #ffffff; color: #15803D; }
+    .step-mint .step-icon-box { background: #ffffff; color: #134E2B; }
+    .step-slate { background: #F8FAFC; color: #111827; border: 1px solid #E2E8F0; }
+    .step-slate .step-icon-box { background: #DBEAFE; color: #1D4ED8; }
+
+    /* Kotak QR Code di Langkah 05 sesuai Figma */
+    .qr-card-corner {
+        margin-top: auto;
+        margin-left: auto;
+        width: 56px;
+        height: 56px;
+        background: #ffffff;
+        color: #111827;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+    .qr-card-corner svg.lucide {
+        width: 34px;
+        height: 34px;
+        stroke-width: 2;
+        color: #111827;
+    }
 
     /* App Promo Banner */
     .app-banner {
@@ -423,6 +518,12 @@
         align-items: center;
         gap: 10px;
     }
+    .store-btn svg.lucide {
+        width: 20px;
+        height: 20px;
+        color: #86efac;
+        flex-shrink: 0;
+    }
     .phone-mockup {
         width: 240px;
         height: 340px;
@@ -433,6 +534,47 @@
         padding: 16px;
         color: #111827;
         box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .phone-status-bar {
+        font-size: 10px;
+        color: #374151;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    .phone-status-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .phone-status-icons svg.lucide {
+        width: 12px;
+        height: 12px;
+    }
+    .phone-loc-card {
+        background: #F0FDF4;
+        padding: 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #134E2B;
+    }
+    .phone-loc-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 2px;
+    }
+    .phone-loc-label svg.lucide {
+        width: 12px;
+        height: 12px;
+    }
+    .phone-loc-city {
+        font-size: 13px;
+        color: #111827;
+        display: block;
     }
 
     @media (max-width: 992px) {
@@ -446,7 +588,7 @@
     <section class="hero-wrapper">
         <div>
             <div class="hero-badge">
-                <span>🌱</span> DEKAT • TERJANGKAU • NOL LIMBAH
+                <i data-lucide="sprout"></i> DEKAT • TERJANGKAU • NOL LIMBAH
             </div>
             <h1 class="hero-title">
                 Sisa Pangan Jadi Pakan,<br>
@@ -457,10 +599,10 @@
             </p>
             <div class="hero-actions">
                 <a href="{{ url('/katalog') }}" class="btn-hero-white">
-                    Jelajahi Katalog &rarr;
+                    Jelajahi Katalog <i data-lucide="arrow-right"></i>
                 </a>
                 <a href="#unduh-app" onclick="document.getElementById('unduh-app').scrollIntoView({ behavior: 'smooth' }); return false;" class="btn-hero-glass">
-                    &#11015; Unduh APK
+                    <i data-lucide="download"></i> Unduh APK
                 </a>
             </div>
         </div>
@@ -469,7 +611,7 @@
     {{-- 2. STATISTIK DAMPAK --}}
     <section class="stats-card">
         <div class="stat-item">
-            <div class="stat-icon">🥕</div>
+            <div class="stat-icon is-orange"><i data-lucide="carrot"></i></div>
             <div>
                 <div class="stat-number">20 kg</div>
                 <div class="stat-label">Sisa Pangan Diselamatkan</div>
@@ -477,7 +619,7 @@
             </div>
         </div>
         <div class="stat-item">
-            <div class="stat-icon">🏪</div>
+            <div class="stat-icon"><i data-lucide="store"></i></div>
             <div>
                 <div class="stat-number">20 Mitra</div>
                 <div class="stat-label">Penyuplai Sisa Pangan</div>
@@ -485,7 +627,7 @@
             </div>
         </div>
         <div class="stat-item">
-            <div class="stat-icon">🐓</div>
+            <div class="stat-icon"><i data-lucide="bird"></i></div>
             <div>
                 <div class="stat-number">15+</div>
                 <div class="stat-label">Peternak Terbantu</div>
@@ -497,7 +639,9 @@
     {{-- 3. PAKAN TERSEDIA HARI INI --}}
     <section>
         <div class="section-header">
-            <div class="section-eyebrow">● STOK HARIAN PERLU SEGERA DIAMBIL</div>
+            <div class="section-eyebrow">
+                <span class="eyebrow-dot"></span> STOK HARIAN PERLU SEGERA DIAMBIL
+            </div>
             <h2 class="section-title">Pakan Tersedia Hari Ini</h2>
         </div>
 
@@ -535,20 +679,24 @@
                                 <span class="stock-tag">{{ $item['sisa'] }}</span>
                             </div>
                             <div class="product-name">{{ $item['nama'] }}</div>
-                            <div class="product-loc">📍 {{ $item['lokasi'] }}</div>
+                            <div class="product-loc">
+                                <i data-lucide="map-pin"></i> {{ $item['lokasi'] }}
+                            </div>
                             <div class="product-price-row">
                                 <span class="product-price">{{ $item['harga'] }}</span>
                                 @if (!empty($item['lama']))
                                     <span class="product-old-price">{{ $item['lama'] }}</span>
                                 @endif
                             </div>
-                            <a href="{{ $item['url'] }}" class="btn-detail-card">Detail &rarr;</a>
+                            <a href="{{ $item['url'] }}" class="btn-detail-card">
+                                Detail <i data-lucide="arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 @endforeach
             </div>
         @else
-            <div style="padding: 36px 20px; text-align: center; background: #F8FAFC; border: 1px solid #E5E7EB; border-radius: 14px; color: #6B7280; font-size: 14px;">
+            <div class="empty-product-box">
                 Belum ada stok pakan surplus aktif saat ini.
             </div>
         @endif
@@ -565,7 +713,7 @@
             {{-- Langkah 1 --}}
             <div class="step-card step-dark-green">
                 <div class="step-num">01</div>
-                <div class="step-icon-box">📱</div>
+                <div class="step-icon-box"><i data-lucide="smartphone"></i></div>
                 <div class="step-label">LANGKAH 1</div>
                 <h3 class="step-heading">Unduh &amp; Daftar</h3>
                 <p class="step-desc">Unduh aplikasi Food Rescue. Daftarkan sebagai Mitra Penyuplai sisa pangan atau Peternak Pembeli.</p>
@@ -578,7 +726,7 @@
             {{-- Langkah 2 --}}
             <div class="step-card step-white">
                 <div class="step-num">02</div>
-                <div class="step-icon-box">🔍</div>
+                <div class="step-icon-box"><i data-lucide="search"></i></div>
                 <div class="step-label">LANGKAH 2</div>
                 <h3 class="step-heading">Temukan Pakan Surplus</h3>
                 <p class="step-desc">Cek stok sisa pangan harian di sekitar Bandar Lampung, lalu filter sesuai kategori pakan ternakmu.</p>
@@ -592,7 +740,7 @@
             {{-- Langkah 3 --}}
             <div class="step-card step-yellow">
                 <div class="step-num">03</div>
-                <div class="step-icon-box">💬</div>
+                <div class="step-icon-box"><i data-lucide="message-square"></i></div>
                 <div class="step-label">LANGKAH 3</div>
                 <h3 class="step-heading">Pesan Lewat Aplikasi</h3>
                 <p class="step-desc">Diskusikan kondisi bahan pakan dengan penjual lewat fitur chat sebelum transaksi.</p>
@@ -604,7 +752,7 @@
             {{-- Langkah 4 --}}
             <div class="step-card step-mint">
                 <div class="step-num">04</div>
-                <div class="step-icon-box">🛒</div>
+                <div class="step-icon-box"><i data-lucide="shopping-cart"></i></div>
                 <div class="step-label">LANGKAH 4</div>
                 <h3 class="step-heading">Pesan &amp; Checkout</h3>
                 <p class="step-desc">Pilih jumlah pakan dalam kg, lalu selesaikan transaksi dengan aman atau bayar di tempat.</p>
@@ -616,25 +764,30 @@
             {{-- Langkah 5 --}}
             <div class="step-card step-dark-green">
                 <div class="step-num">05</div>
-                <div class="step-icon-box">📷</div>
+                <div class="step-icon-box"><i data-lucide="qr-code"></i></div>
                 <div class="step-label">LANGKAH 5</div>
                 <h3 class="step-heading">Ambil dengan Kode QR</h3>
                 <p class="step-desc">Datangi lokasi mitra sebelum batas waktu, tunjukkan kode QR pesananmu saat serah terima.</p>
-                <div style="margin-top:auto; text-align:right;">
-                    <span style="background:#ffffff; color:#111827; padding:6px 10px; border-radius:8px; font-size:12px; font-weight:800;">🏁 QR CODE</span>
+                <div class="qr-card-corner">
+                    <i data-lucide="qr-code"></i>
                 </div>
             </div>
 
             {{-- Langkah 6 --}}
-            <div class="step-card step-white">
+            <div class="step-card step-slate">
                 <div class="step-num">06</div>
-                <div class="step-icon-box">📋</div>
+                <div class="step-icon-box"><i data-lucide="clock"></i></div>
                 <div class="step-label">LANGKAH 6</div>
                 <h3 class="step-heading">Pantau Riwayat Transaksi</h3>
                 <p class="step-desc">Lihat daftar pesananmu mulai dari yang sedang diproses sampai yang sudah selesai diambil.</p>
                 <div class="step-pills">
-                    <span class="step-pill" style="background:#EFF6FF; color:#1D4ED8;">● Diproses</span>
-                    <span class="step-pill" style="background:#F0FDF4; color:#15803D;">● Selesai</span>
+                    <span class="step-pill" style="background:#EFF6FF; color:#1D4ED8;">
+                        <span class="pill-dot" style="background:#1D4ED8;"></span> Diproses
+                    </span>
+                    <span class="step-progress-line"></span>
+                    <span class="step-pill" style="background:#F0FDF4; color:#15803D;">
+                        <span class="pill-dot" style="background:#15803D;"></span> Selesai
+                    </span>
                 </div>
             </div>
         </div>
@@ -644,7 +797,7 @@
     <section id="unduh-app" class="app-banner">
         <div>
             <div class="hero-badge">
-                <span>📲</span> PESAN HARIAN LEBIH PRAKTIS
+                <i data-lucide="smartphone"></i> PESAN HARIAN LEBIH PRAKTIS
             </div>
             <h2 class="app-title">Makin Mudah Dapat Pakan Hemat Langsung dari Ponselmu</h2>
             <p class="app-desc">
@@ -652,14 +805,14 @@
             </p>
             <div class="store-buttons">
                 <a href="#" class="store-btn">
-                    <span style="font-size:20px;">▶</span>
+                    <i data-lucide="play"></i>
                     <div>
                         <div style="font-size:9px; opacity:0.8;">TEMUKAN DI</div>
                         <div style="font-size:13px; font-weight:700;">Google Play</div>
                     </div>
                 </a>
                 <a href="#" class="store-btn">
-                    <span style="font-size:20px;">🍎</span>
+                    <i data-lucide="download"></i>
                     <div>
                         <div style="font-size:9px; opacity:0.8;">UNDUH DI</div>
                         <div style="font-size:13px; font-weight:700;">App Store</div>
@@ -670,16 +823,27 @@
 
         <div>
             <div class="phone-mockup">
-                <div style="font-size:10px; color:#6B7280; display:flex; justify-content:space-between; margin-bottom:12px;">
+                <div class="phone-status-bar">
                     <span>9:41</span>
-                    <span>📶 🔋</span>
+                    <span class="phone-status-icons">
+                        <i data-lucide="signal"></i>
+                        <i data-lucide="wifi"></i>
+                        <i data-lucide="battery-full"></i>
+                    </span>
                 </div>
-                <div style="background:#F0FDF4; padding:10px; border-radius:12px; font-size:11px; font-weight:700; color:#134E2B;">
-                    📍 Lokasi Saat Ini<br>
-                    <span style="font-size:13px; color:#111827;">Bandar Lampung</span>
+                <div class="phone-loc-card">
+                    <span class="phone-loc-label">
+                        <i data-lucide="map-pin"></i> Lokasi Saat Ini
+                    </span>
+                    <span class="phone-loc-city">Bandar Lampung</span>
                 </div>
             </div>
         </div>
     </section>
 </div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
 @endsection

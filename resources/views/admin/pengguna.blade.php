@@ -8,14 +8,55 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <style>
+        .brand-link { text-decoration: none; color: inherit; }
+        .brand-logo-img { width: 24px; height: 24px; object-fit: contain; }
+        .logout-form { margin-top: 10px; }
+
+        /* Penyesuaian ukuran & alignment ikon Lucide */
+        .admin-nav a { display: flex; align-items: center; gap: 10px; }
+        .admin-nav a svg.lucide { width: 17px; height: 17px; flex-shrink: 0; }
+        .chev { display: inline-flex; align-items: center; }
+        .chev svg.lucide { width: 15px; height: 15px; color: #64748b; }
+
+        .btn-logout-sidebar {
+            width: 100%; padding: 10px 12px; background: #fee2e2; color: #b91c1c;
+            border: 1px solid #fecaca; border-radius: 10px; font-family: inherit;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-logout-sidebar:hover { background: #fecaca; }
+        .btn-logout-sidebar svg.lucide { width: 16px; height: 16px; }
+
+        .search-pengguna {
+            width: 250px; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .search-pengguna svg.lucide { width: 16px; height: 16px; color: #64748b; flex-shrink: 0; }
+
+        .admin-date { display: inline-flex; align-items: center; gap: 7px; }
+        .admin-date svg.lucide { width: 15px; height: 15px; color: #475569; flex-shrink: 0; }
+
+        .alert-success-box {
+            background: #dcfce7; border: 1px solid #86efac; color: #15803d;
+            padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+            margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+        }
+        .alert-success-box svg.lucide { width: 17px; height: 17px; flex-shrink: 0; }
+
         .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+        .stat-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .stat-icon svg.lucide { width: 19px; height: 19px; stroke-width: 2.2; }
+        .stat-icon.ico-green { background: #dcfce7; color: #0b4f2c; }
+        .stat-icon.ico-blue { background: #dbeafe; color: #1d4ed8; }
+        .stat-icon.ico-amber { background: #fef3c7; color: #d97706; }
+        .stat-sub-muted { font-size: 12px; color: #64748b; }
+
         .tab-bar { display: flex; gap: 18px; border-bottom: 1px solid #e2e8f0; margin: 18px 0; }
         .tab-btn { background: transparent; border: none; border-bottom: 2.5px solid transparent; padding: 10px 4px; font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
         .tab-btn.active { color: #0b4f2c; border-bottom-color: #0b4f2c; }
         .tab-count { background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
         .tab-btn.active .tab-count { background: #fef3c7; color: #b45309; }
-
-        .alert-success-box { background: #dcfce7; border: 1px solid #86efac; color: #15803d; padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
 
         .user-cell { display: flex; align-items: center; gap: 12px; }
         .user-badge-init { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
@@ -26,37 +67,47 @@
         .role-penjual { background: #dcfce7; color: #15803d; }
         .role-pembeli { background: #dbeafe; color: #1d4ed8; }
 
-        .btn-del-row { background: transparent; border: none; color: #dc2626; font-size: 16px; cursor: pointer; padding: 6px; border-radius: 8px; }
+        .th-center, .td-center { text-align: center; }
+        .td-kontak { color: #475569; }
+        .td-aktivitas { color: #64748b; }
+        .td-empty { text-align: center; padding: 28px; color: #64748b; }
+
+        .btn-del-row {
+            background: transparent; border: none; color: #dc2626; cursor: pointer;
+            padding: 6px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+        }
         .btn-del-row:hover { background: #fee2e2; }
+        .btn-del-row svg.lucide { width: 16px; height: 16px; }
+
         @media (max-width: 960px) { .stats-4 { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 <body class="admin-body">
 @php
     $kpi = [
-        ['label' => 'Total pengguna', 'value' => $totalPengguna ?? 0, 'sub' => 'Akun mobile & mitra', 'icon' => '👥', 'icoBg' => '#dcfce7'],
-        ['label' => 'Mitra / Penjual', 'value' => $totalMitra ?? 0, 'sub' => ($mitraAktif ?? 0) . ' mitra aktif', 'icon' => '🏪', 'icoBg' => '#dcfce7'],
-        ['label' => 'Pembeli (User)', 'value' => $totalPembeli ?? 0, 'sub' => 'Pengguna aplikasi', 'icon' => '🛍️', 'icoBg' => '#dbeafe'],
-        ['label' => 'Pesanan menunggu', 'value' => $transaksiMenunggu ?? 0, 'sub' => 'Perlu diproses', 'icon' => '📦', 'icoBg' => '#fef3c7'],
+        ['label' => 'Total pengguna', 'value' => $totalPengguna ?? 0, 'sub' => 'Akun mobile & mitra', 'icon' => 'users', 'icoCls' => 'ico-green'],
+        ['label' => 'Mitra / Penjual', 'value' => $totalMitra ?? 0, 'sub' => ($mitraAktif ?? 0) . ' mitra aktif', 'icon' => 'store', 'icoCls' => 'ico-green'],
+        ['label' => 'Pembeli (User)', 'value' => $totalPembeli ?? 0, 'sub' => 'Pengguna aplikasi', 'icon' => 'shopping-bag', 'icoCls' => 'ico-blue'],
+        ['label' => 'Pesanan menunggu', 'value' => $transaksiMenunggu ?? 0, 'sub' => 'Perlu diproses', 'icon' => 'box', 'icoCls' => 'ico-amber'],
     ];
     $activeRole = $roleFilter ?? 'semua';
 @endphp
 
 <div class="admin-shell">
     <aside class="admin-sidebar">
-        <a href="{{ url('/') }}" class="admin-brand" style="text-decoration:none; color:inherit;">
+        <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
-                <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" style="width:24px; height:24px; object-fit:contain;">
+                <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
             </div>
             <div><strong>FoodRescue</strong><small>Admin dashboard</small></div>
         </a>
 
         <div class="admin-nav-label">MENU UTAMA</div>
         <nav class="admin-nav">
-            <a href="{{ url('/admin/dashboard') }}">▦ Ringkasan</a>
-            <a href="{{ route('admin.produk.index') }}">▣ Manajemen Produk</a>
+            <a href="{{ url('/admin/dashboard') }}"><i data-lucide="layout-grid"></i> Ringkasan</a>
+            <a href="{{ route('admin.produk.index') }}"><i data-lucide="box"></i> Manajemen Produk</a>
             <a href="{{ url('/admin/transaksi') }}">
-                $ Riwayat Transaksi
+                <i data-lucide="receipt"></i> Riwayat Transaksi
                 @if (($transaksiMenunggu ?? 0) > 0)
                     <span class="nav-badge">{{ $transaksiMenunggu }}</span>
                 @endif
@@ -65,20 +116,20 @@
 
         <div class="admin-nav-label">PENGELOLAAN</div>
         <nav class="admin-nav">
-            <a href="{{ url('/admin/laporan') }}">📊 Laporan &amp; Analitik</a>
-            <a href="{{ url('/admin/pengguna') }}" class="active">👥 Kelola Pengguna</a>
+            <a href="{{ url('/admin/laporan') }}"><i data-lucide="bar-chart-3"></i> Laporan &amp; Analitik</a>
+            <a href="{{ url('/admin/pengguna') }}" class="active"><i data-lucide="users"></i> Kelola Pengguna</a>
         </nav>
 
         <div class="admin-user">
             <div class="admin-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'AD', 0, 2)) }}</div>
             <div><strong>{{ auth()->user()->name ?? 'Admin FoodRescue' }}</strong><small>Administrator</small></div>
-            <span class="chev">⇅</span>
+            <span class="chev"><i data-lucide="chevrons-up-down"></i></span>
         </div>
 
-        <form action="{{ route('logout') }}" method="POST" style="margin-top: 10px;">
+        <form action="{{ route('logout') }}" method="POST" class="logout-form">
             @csrf
-            <button type="submit" style="width: 100%; padding: 10px 12px; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                🚪 Keluar
+            <button type="submit" class="btn-logout-sidebar">
+                <i data-lucide="log-out"></i> Keluar
             </button>
         </form>
     </aside>
@@ -90,23 +141,26 @@
                 <h1 class="admin-title">Kelola Pengguna</h1>
             </div>
             <div class="admin-top-actions">
-                <form action="{{ url('/admin/pengguna') }}" method="GET" class="admin-search" style="width:250px;">
+                <form action="{{ url('/admin/pengguna') }}" method="GET" class="admin-search search-pengguna">
                     @if ($activeRole !== 'semua')
                         <input type="hidden" name="role" value="{{ $activeRole }}">
                     @endif
-                    🔍 <input type="text" name="q" value="{{ $search ?? '' }}" placeholder="Cari nama, toko, atau email...">
+                    <i data-lucide="search"></i>
+                    <input type="text" name="q" value="{{ $search ?? '' }}" placeholder="Cari nama, toko, atau email...">
                 </form>
             </div>
         </div>
 
         <div class="admin-sub">
             <span>Data akun pembeli dan mitra penyedia langsung dari database aplikasi.</span>
-            <span class="admin-date">📅 {{ now()->format('d M Y') }} ⌄</span>
+            <span class="admin-date">
+                <i data-lucide="calendar"></i> {{ now()->format('d M Y') }} <i data-lucide="chevron-down"></i>
+            </span>
         </div>
 
         @if (session('success'))
             <div class="alert-success-box">
-                ✅ {{ session('success') }}
+                <i data-lucide="check-circle-2"></i> {{ session('success') }}
             </div>
         @endif
 
@@ -115,11 +169,11 @@
                 <div class="admin-card">
                     <div class="stat-top">
                         <span>{{ $k['label'] }}</span>
-                        <span class="stat-icon" style="background:{{ $k['icoBg'] }};">{{ $k['icon'] }}</span>
+                        <span class="stat-icon {{ $k['icoCls'] }}"><i data-lucide="{{ $k['icon'] }}"></i></span>
                     </div>
                     <div class="stat-body">
                         <span class="stat-value">{{ $k['value'] }}</span>
-                        <span style="font-size:12px; color:#64748b;">{{ $k['sub'] }}</span>
+                        <span class="stat-sub-muted">{{ $k['sub'] }}</span>
                     </div>
                 </div>
             @endforeach
@@ -153,7 +207,7 @@
                         <th>KONTAK / EMAIL</th>
                         <th>AKTIVITAS</th>
                         <th>STATUS</th>
-                        <th style="text-align:center;">AKSI</th>
+                        <th class="th-center">AKSI</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -172,18 +226,20 @@
                                 </div>
                             </td>
                             <td><span class="role-pill role-penjual">Mitra</span></td>
-                            <td style="color:#475569;">{{ $m->no_hp ?? '-' }}</td>
-                            <td style="color:#64748b;">{{ $m->produks_count ?? 0 }} produk</td>
+                            <td class="td-kontak">{{ $m->no_hp ?? '-' }}</td>
+                            <td class="td-aktivitas">{{ $m->produks_count ?? 0 }} produk</td>
                             <td>
                                 <span class="status {{ ($m->is_active ?? true) ? 'selesai' : 'menunggu' }}">
                                     {{ ($m->is_active ?? true) ? 'Aktif' : 'Nonaktif' }}
                                 </span>
                             </td>
-                            <td style="text-align:center;">
+                            <td class="td-center">
                                 <form action="{{ route('admin.mitra.destroy', $m->id) }}" method="POST" onsubmit="return confirm('Hapus mitra {{ $m->nama_toko }}?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-del-row" title="Hapus mitra">🗑️</button>
+                                    <button type="submit" class="btn-del-row" title="Hapus mitra">
+                                        <i data-lucide="trash-2"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -204,14 +260,16 @@
                                 </div>
                             </td>
                             <td><span class="role-pill role-pembeli">Pembeli</span></td>
-                            <td style="color:#475569;">{{ $u->email }}</td>
-                            <td style="color:#64748b;">{{ $u->transaksis_count ?? 0 }} transaksi</td>
+                            <td class="td-kontak">{{ $u->email }}</td>
+                            <td class="td-aktivitas">{{ $u->transaksis_count ?? 0 }} transaksi</td>
                             <td><span class="status selesai">Aktif</span></td>
-                            <td style="text-align:center;">
+                            <td class="td-center">
                                 <form action="{{ route('admin.pengguna.destroy', $u->id) }}" method="POST" onsubmit="return confirm('Hapus akun {{ $u->name }}?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn-del-row" title="Hapus pengguna">🗑️</button>
+                                    <button type="submit" class="btn-del-row" title="Hapus pengguna">
+                                        <i data-lucide="trash-2"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -219,7 +277,7 @@
 
                     @if ($mitras->isEmpty() && $users->isEmpty())
                         <tr>
-                            <td colspan="6" style="text-align:center; padding:28px; color:#64748b;">
+                            <td colspan="6" class="td-empty">
                                 Belum ada data pengguna atau mitra di database.
                             </td>
                         </tr>
@@ -229,5 +287,10 @@
         </section>
     </main>
 </div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
 </body>
 </html>
