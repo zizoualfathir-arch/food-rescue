@@ -1291,3 +1291,15 @@ img {
     width: 100%;
   }
 }
+
+/* Perbaikan jarak banner Unduh Aplikasi & posisi mockup HP */
+#unduh-app {
+    background-color: #0D4224 !important;
+    margin-bottom: 60px !important;
+}
+
+#unduh-app .app-banner-mockup,
+#unduh-app > div:last-child {
+    align-self: center !important;
+    transform: translateY(-30px) !important;
+}   
