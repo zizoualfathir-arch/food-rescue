@@ -108,8 +108,10 @@
     $persenAktif = $totalProduk > 0 ? round(($produkAktif / $totalProduk) * 100) : 0;
 @endphp
 
+<div class="admin-backdrop" id="admin-backdrop"></div>
+
 <div class="admin-shell">
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="admin-sidebar">
         <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
                 <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
@@ -151,9 +153,14 @@
 
     <main class="admin-main">
         <div class="admin-topbar">
-            <div>
-                <div class="admin-crumb">FoodRescue / Dashboard</div>
-                <h1 class="admin-title">Selamat pagi, {{ auth()->user()->name ?? 'Admin' }} 👋</h1>
+            <div class="admin-topbar-head">
+                <button type="button" class="admin-mobile-toggle" id="admin-menu-btn" aria-label="Buka menu navigasi">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <div class="admin-crumb">FoodRescue / Dashboard</div>
+                    <h1 class="admin-title">Selamat pagi, {{ auth()->user()->name ?? 'Admin' }} 👋</h1>
+                </div>
             </div>
             <div class="admin-top-actions">
                 <label class="admin-search">
@@ -302,6 +309,26 @@
             tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
         });
     });
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-backdrop');
+    const menuBtn = document.getElementById('admin-menu-btn');
+
+    function closeAdminDrawer() {
+        if (sidebar) sidebar.classList.remove('is-open');
+        if (backdrop) backdrop.classList.remove('is-open');
+    }
+
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('is-open');
+            if (backdrop) backdrop.classList.toggle('is-open');
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', closeAdminDrawer);
+    }
 </script>
 </body>
 </html>

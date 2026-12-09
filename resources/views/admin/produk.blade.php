@@ -290,16 +290,19 @@
 
         @media (max-width: 960px) {
             .admin-topbar { flex-wrap: wrap; }
-            .topbar-right { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+            .topbar-right { width: 100%; justify-content: flex-start; gap: 8px; }
+            .top-search { flex: 1; min-width: 0; }
+            .top-search input { width: 100%; }
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-            .top-search input { width: 200px; }
         }
     </style>
 </head>
 <body class="admin-body">
 
+<div class="admin-backdrop" id="admin-backdrop"></div>
+
 <div class="admin-shell">
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="admin-sidebar">
         <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
                 <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
@@ -341,9 +344,14 @@
 
     <main class="admin-main">
         <div class="admin-topbar">
-            <div>
-                <div class="admin-crumb">FoodRescue / Katalog</div>
-                <h1 class="admin-title">Manajemen produk</h1>
+            <div class="admin-topbar-head">
+                <button type="button" class="admin-mobile-toggle" id="admin-menu-btn" aria-label="Buka menu navigasi">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <div class="admin-crumb">FoodRescue / Katalog</div>
+                    <h1 class="admin-title">Manajemen produk</h1>
+                </div>
             </div>
             <div class="topbar-right">
                 <form method="GET" action="{{ route('admin.produk.index') }}" class="top-search">
@@ -557,6 +565,24 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
     lucide.createIcons();
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-backdrop');
+    const menuBtn = document.getElementById('admin-menu-btn');
+
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('is-open');
+            if (backdrop) backdrop.classList.toggle('is-open');
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', function () {
+            sidebar.classList.remove('is-open');
+            backdrop.classList.remove('is-open');
+        });
+    }
 </script>
 </body>
 </html>

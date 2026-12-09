@@ -27,11 +27,13 @@
         .btn-logout-sidebar:hover { background: #fecaca; }
         .btn-logout-sidebar svg.lucide { width: 16px; height: 16px; }
 
+        .admin-topbar { margin-bottom: 20px; }
         .admin-date { display: inline-flex; align-items: center; gap: 7px; }
         .admin-date svg.lucide { width: 15px; height: 15px; color: #475569; flex-shrink: 0; }
 
         .btn-export-laporan {
             padding: 10px 16px; display: inline-flex; align-items: center; gap: 8px;
+            width: auto; margin-top: 0; white-space: nowrap;
         }
         .btn-export-laporan svg.lucide { width: 16px; height: 16px; }
 
@@ -55,7 +57,11 @@
         .td-empty { text-align: center; padding: 28px; color: #64748b; }
 
         .table-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; font-size: 13px; color: #64748b; flex-wrap: wrap; gap: 12px; }
-        @media (max-width: 960px) { .stats-4 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 960px) {
+            .stats-4 { grid-template-columns: repeat(2, 1fr); }
+            .admin-top-actions { flex-wrap: wrap; }
+            .search-trx-box { width: 100%; }
+        }
     </style>
 </head>
 <body class="admin-body">
@@ -75,8 +81,10 @@
     ];
 @endphp
 
+<div class="admin-backdrop" id="admin-backdrop"></div>
+
 <div class="admin-shell">
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="admin-sidebar">
         <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
                 <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
@@ -118,9 +126,14 @@
 
     <main class="admin-main">
         <div class="admin-topbar">
-            <div>
-                <div class="admin-crumb">FoodRescue / Aktivitas</div>
-                <h1 class="admin-title">Riwayat transaksi</h1>
+            <div class="admin-topbar-head">
+                <button type="button" class="admin-mobile-toggle" id="admin-menu-btn" aria-label="Buka menu navigasi">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <div class="admin-crumb">FoodRescue / Aktivitas</div>
+                    <h1 class="admin-title">Riwayat transaksi</h1>
+                </div>
             </div>
             <div class="admin-top-actions">
                 <span class="admin-date">
@@ -150,7 +163,7 @@
                     <h2>Semua transaksi</h2>
                     <p>Pantau status pembayaran dan pesanan dari aplikasi.</p>
                 </div>
-                <div>
+                <div style="width:100%; max-width:240px;">
                     <label class="admin-search search-trx-box">
                         <i data-lucide="search"></i>
                         <input type="text" id="search-trx" placeholder="Cari ID atau pelanggan">
@@ -239,6 +252,24 @@
             tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
         });
     });
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-backdrop');
+    const menuBtn = document.getElementById('admin-menu-btn');
+
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('is-open');
+            if (backdrop) backdrop.classList.toggle('is-open');
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', function () {
+            sidebar.classList.remove('is-open');
+            backdrop.classList.remove('is-open');
+        });
+    }
 </script>
 </body>
 </html>

@@ -32,7 +32,7 @@
         .btn-logout-sidebar:hover { background: #fecaca; }
         .btn-logout-sidebar svg.lucide { width: 16px; height: 16px; }
 
-        .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
         .btn-back-produk {
             display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
             background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
@@ -207,7 +207,16 @@
         .alert-err { background: #fee2e2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; }
         .alert-err ul { margin: 6px 0 0 18px; padding: 0; }
 
-        @media (max-width: 960px) { .form-layout-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        @media (max-width: 960px) {
+            .form-layout-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .btn-back-produk { align-self: flex-start; }
+        }
+
+        @media (max-width: 640px) {
+            .left-form-card, .side-card { padding: 16px; }
+            .form-bottom-actions { flex-direction: column-reverse; align-items: stretch; }
+            .btn-cancel-form, .btn-save-form { justify-content: center; text-align: center; width: 100%; }
+        }
     </style>
 </head>
 <body class="admin-body">
@@ -242,8 +251,10 @@
         : url('/admin/produk/' . $produk->id_produk);
 @endphp
 
+<div class="admin-backdrop" id="admin-backdrop"></div>
+
 <div class="admin-shell">
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="admin-sidebar">
         <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
                 <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
@@ -285,9 +296,14 @@
 
     <main class="admin-main">
         <div class="admin-topbar">
-            <div>
-                <div class="admin-crumb">FoodRescue / Manajemen Produk / Edit Produk</div>
-                <h1 class="admin-title">Edit Detail Produk</h1>
+            <div class="admin-topbar-head">
+                <button type="button" class="admin-mobile-toggle" id="admin-menu-btn" aria-label="Buka menu navigasi">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <div class="admin-crumb">FoodRescue / Manajemen Produk / Edit Produk</div>
+                    <h1 class="admin-title">Edit Detail Produk</h1>
+                </div>
             </div>
             <a href="{{ route('admin.produk.index') }}" class="btn-back-produk">
                 <i data-lucide="arrow-left"></i> Kembali ke Daftar
@@ -522,6 +538,25 @@ document.addEventListener('DOMContentLoaded', function () {
         if (typeof lucide !== 'undefined') {
             lucide.createIcons();
         }
+    }
+
+    // Drawer Sidebar Mobile
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-backdrop');
+    const menuBtn = document.getElementById('admin-menu-btn');
+
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('is-open');
+            if (backdrop) backdrop.classList.toggle('is-open');
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', function () {
+            sidebar.classList.remove('is-open');
+            backdrop.classList.remove('is-open');
+        });
     }
 
     // 1. Multi-select Kategori

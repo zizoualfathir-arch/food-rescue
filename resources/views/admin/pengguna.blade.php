@@ -52,7 +52,7 @@
         .stat-icon.ico-amber { background: #fef3c7; color: #d97706; }
         .stat-sub-muted { font-size: 12px; color: #64748b; }
 
-        .tab-bar { display: flex; gap: 18px; border-bottom: 1px solid #e2e8f0; margin: 18px 0; }
+        .tab-bar { display: flex; gap: 18px; border-bottom: 1px solid #e2e8f0; margin: 18px 0; flex-wrap: wrap; }
         .tab-btn { background: transparent; border: none; border-bottom: 2.5px solid transparent; padding: 10px 4px; font-size: 13px; font-weight: 600; color: #64748b; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
         .tab-btn.active { color: #0b4f2c; border-bottom-color: #0b4f2c; }
         .tab-count { background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
@@ -79,7 +79,15 @@
         .btn-del-row:hover { background: #fee2e2; }
         .btn-del-row svg.lucide { width: 16px; height: 16px; }
 
-        @media (max-width: 960px) { .stats-4 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 960px) {
+            .stats-4 { grid-template-columns: repeat(2, 1fr); }
+            .search-pengguna { width: 100%; }
+        }
+
+        @media (max-width: 640px) {
+            .stats-4 .stat-body { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .tab-bar { gap: 12px; }
+        }
     </style>
 </head>
 <body class="admin-body">
@@ -93,8 +101,10 @@
     $activeRole = $roleFilter ?? 'semua';
 @endphp
 
+<div class="admin-backdrop" id="admin-backdrop"></div>
+
 <div class="admin-shell">
-    <aside class="admin-sidebar">
+    <aside class="admin-sidebar" id="admin-sidebar">
         <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
                 <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
@@ -136,9 +146,14 @@
 
     <main class="admin-main">
         <div class="admin-topbar">
-            <div>
-                <div class="admin-crumb">FoodRescue / Pengelolaan</div>
-                <h1 class="admin-title">Kelola Pengguna</h1>
+            <div class="admin-topbar-head">
+                <button type="button" class="admin-mobile-toggle" id="admin-menu-btn" aria-label="Buka menu navigasi">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div>
+                    <div class="admin-crumb">FoodRescue / Pengelolaan</div>
+                    <h1 class="admin-title">Kelola Pengguna</h1>
+                </div>
             </div>
             <div class="admin-top-actions">
                 <form action="{{ url('/admin/pengguna') }}" method="GET" class="admin-search search-pengguna">
@@ -291,6 +306,24 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
     lucide.createIcons();
+
+    const sidebar = document.getElementById('admin-sidebar');
+    const backdrop = document.getElementById('admin-backdrop');
+    const menuBtn = document.getElementById('admin-menu-btn');
+
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('is-open');
+            if (backdrop) backdrop.classList.toggle('is-open');
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', function () {
+            sidebar.classList.remove('is-open');
+            backdrop.classList.remove('is-open');
+        });
+    }
 </script>
 </body>
 </html>

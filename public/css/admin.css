@@ -110,16 +110,6 @@ body.admin-body { margin: 0; font-family: 'Inter', system-ui, sans-serif; backgr
 .sync strong { display: block; font-size: 12px; }
 .sync small { color: var(--a-muted); font-size: 11px; }
 
-@media (max-width: 1000px) {
-    .admin-grid, .admin-bottom { grid-template-columns: 1fr; }
-    .admin-stats { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-    .admin-sidebar { display: none; }
-    .admin-topbar { flex-direction: column; }
-    .admin-search { width: 100%; }
-}
-
 /* Kunci ukuran & posisi menu sidebar admin agar tidak bergetar/loncat */
 .admin-nav a,
 .admin-nav a:hover,
@@ -134,7 +124,6 @@ body.admin-body { margin: 0; font-family: 'Inter', system-ui, sans-serif; backgr
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
-/* Kunci ruang 17x17px sejak awal sebelum ikon Lucide selesai di-render */
 .admin-nav a i[data-lucide],
 .admin-nav a svg.lucide {
     width: 17px !important;
@@ -142,4 +131,164 @@ body.admin-body { margin: 0; font-family: 'Inter', system-ui, sans-serif; backgr
     min-width: 17px;
     display: inline-block;
     flex-shrink: 0;
+}
+
+/* ================= RESPONSIVE MOBILE ADMIN ================= */
+.admin-mobile-toggle,
+.admin-sidebar-close,
+.admin-backdrop {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .admin-grid,
+    .admin-bottom,
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-shell {
+        display: block !important;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .admin-main {
+        width: 100% !important;
+        max-width: 100vw !important;
+        margin-left: 0 !important;
+        padding: 16px !important;
+    }
+
+    /* Sidebar berubah menjadi drawer geser dari kiri */
+    .admin-sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 270px !important;
+        max-width: 82vw;
+        height: 100dvh;
+        z-index: 1000;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+        box-shadow: 6px 0 24px rgba(15, 23, 42, 0.25);
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0) !important;
+    }
+
+    .admin-backdrop.is-open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 999;
+    }
+
+    .admin-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #0f172a;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .admin-mobile-toggle svg.lucide {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Topbar & Search bar */
+    .admin-topbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    .admin-topbar-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .admin-title {
+        font-size: 20px !important;
+        line-height: 1.3;
+    }
+
+    .admin-top-actions {
+        width: 100%;
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .admin-search {
+        flex: 1;
+        width: 100% !important;
+    }
+
+    .admin-search input {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .admin-sub {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .admin-card {
+        padding: 16px !important;
+        min-width: 0;
+    }
+
+    .card-head {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+    /* Tabel bisa digeser horizontal tanpa merusak lebar halaman */
+    .admin-card table,
+    .trx-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    .impact {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-search kbd {
+        display: none !important;
+    }
+
+    .card-actions {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .card-actions a,
+    .card-actions button {
+        width: 100% !important;
+    }
 }
