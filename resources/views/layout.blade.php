@@ -70,6 +70,7 @@
             align-items: center;
             justify-content: center;
         }
+        .social-circle svg,
         .social-circle svg.lucide {
             width: 16px;
             height: 16px;
@@ -266,8 +267,14 @@
                     <li><i data-lucide="map-pin"></i> Bandar Lampung, Indonesia</li>
                 </ul>
                 <div class="footer-socials">
-                    <a href="#" aria-label="Instagram" class="social-circle ig"><i data-lucide="instagram"></i></a>
-                    <a href="#" aria-label="WhatsApp" class="social-circle wa"><i data-lucide="message-circle"></i></a>
+                    <a href="https://www.instagram.com/food_rescuee?avpt=MXhsaWt3ZWN0cnJrZw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle ig">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-circle wa"><i data-lucide="message-circle"></i></a>
                 </div>
             </div>
         </div>
