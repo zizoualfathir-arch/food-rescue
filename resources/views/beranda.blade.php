@@ -666,7 +666,7 @@
         @endphp
 
         @if (count($daftarTampil) > 0)
-            <div class="product-grid">
+            <div class="product-grid" id="home-featured-grid">
                 @foreach ($daftarTampil as $item)
                     <div class="product-card">
                         <div class="product-img-wrap">
@@ -845,5 +845,23 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
     lucide.createIcons();
+
+    function limitHomeFeaturedTwoRows() {
+        const grid = document.getElementById('home-featured-grid');
+        if (!grid) return;
+
+        const cards = Array.from(grid.querySelectorAll('.product-card'));
+        if (!cards.length) return;
+
+        const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 5;
+        const maxItems = cols * 2;
+
+        cards.forEach((card, index) => {
+            card.style.display = index < maxItems ? '' : 'none';
+        });
+    }
+
+    limitHomeFeaturedTwoRows();
+    window.addEventListener('resize', limitHomeFeaturedTwoRows);
 </script>
 @endsection

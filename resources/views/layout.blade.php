@@ -186,10 +186,12 @@
             </nav>
 
             <div class="nav-actions">
-                <form action="{{ url('/katalog') }}" method="GET" class="nav-search">
-                    <span class="search-icon"><i data-lucide="search"></i></span>
-                    <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
-                </form>
+                @unless (request()->is('tentang*'))
+                    <form action="{{ url('/katalog') }}" method="GET" class="nav-search">
+                        <span class="search-icon"><i data-lucide="search"></i></span>
+                        <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
+                    </form>
+                @endunless
                 <a href="{{ url('/#unduh-app') }}" onclick="const el = document.getElementById('unduh-app'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); return false; }" class="btn btn-primary-sm">Unduh Aplikasi</a>
                 <a href="{{ url('/admin/dashboard') }}" class="btn-admin-outline">
                     <i data-lucide="log-in"></i> Login Admin
@@ -203,10 +205,12 @@
 
         <!-- DRAWER MENU MOBILE -->
         <div class="mobile-nav-panel" id="mobile-nav-panel">
-            <form action="{{ url('/katalog') }}" method="GET" class="mobile-search">
-                <span class="search-icon"><i data-lucide="search"></i></span>
-                <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
-            </form>
+            @unless (request()->is('tentang*'))
+                <form action="{{ url('/katalog') }}" method="GET" class="mobile-search">
+                    <span class="search-icon"><i data-lucide="search"></i></span>
+                    <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
+                </form>
+            @endunless
 
             <a href="{{ url('/') }}" class="mobile-nav-link {{ request()->is('/') ? 'active' : '' }}">Beranda</a>
             <a href="{{ url('/katalog') }}" class="mobile-nav-link {{ request()->is('katalog*') ? 'active' : '' }}">Katalog Pakan</a>

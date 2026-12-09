@@ -10,23 +10,66 @@
         $hargaAngka = (int) ($p->harga ?? 0);
         $hargaNormalAngka = (int) ($p->harga_normal ?? 0);
 
-        $rawJam = $p->batas_pengambilan ?: ($p->mulai_pengambilan ?: '');
-        $jamStr = $rawJam ? substr(trim($rawJam), 0, 5) : '';
-        $jamNum = $jamStr !== '' ? (int) substr($jamStr, 0, 2) : 14;
+        $rawJam = $p->batas_pengambilan
+            ?? ($p->mulai_pengambilan
+            ?? ($p->jam_batas
+            ?? ($p->jam_ambil
+            ?? '')));
 
-        if ($jamNum < 11) {
+        $jamStr = '';
+        if (is_string($rawJam) && trim($rawJam) !== '') {
+            if (preg_match('/(\d{1,2})[:.](\d{2})/', trim($rawJam), $m)) {
+                $jamStr = sprintf('%02d:%02d', (int) $m[1], (int) $m[2]);
+            }
+        }
+
+        $rawWaktu = strtolower(trim((string) (
+            $p->waktu_ambil
+            ?? ($p->waktu_pengambilan
+            ?? ($p->sesi_ambil
+            ?? ($p->sesi
+            ?? ($p->waktu ?? ''))))
+        )));
+
+        if (str_contains($rawWaktu, 'pagi') || str_contains($rawWaktu, 'morning')) {
             $waktuKategori = 'Pagi';
-        } elseif ($jamNum < 15) {
+        } elseif (str_contains($rawWaktu, 'siang') || str_contains($rawWaktu, 'afternoon')) {
             $waktuKategori = 'Siang';
-        } else {
+        } elseif (str_contains($rawWaktu, 'sore') || str_contains($rawWaktu, 'malam') || str_contains($rawWaktu, 'evening')) {
             $waktuKategori = 'Sore';
+        } elseif ($jamStr !== '') {
+            $jamNum = (int) substr($jamStr, 0, 2);
+            if ($jamNum < 11) {
+                $waktuKategori = 'Pagi';
+            } elseif ($jamNum < 15) {
+                $waktuKategori = 'Siang';
+            } else {
+                $waktuKategori = 'Sore';
+            }
+        } else {
+            $waktuKategori = 'Siang';
         }
 
         $mitraObj = $p->mitra ?? null;
-        $lokasiNama = $mitraObj->nama_toko ?? ($p->link_eksternal ?? 'Mitra FoodRescue');
-        $jarakKm = is_numeric($mitraObj->jarak_km ?? null)
-            ? (float) $mitraObj->jarak_km
-            : (is_numeric($p->jarak_km ?? null) ? (float) $p->jarak_km : 5.0);
+        $lokasiNama = $mitraObj->nama_toko
+            ?? ($p->nama_toko
+            ?? ($p->lokasi
+            ?? ($p->link_eksternal ?? 'Mitra FoodRescue')));
+
+        $rawJarak = $p->jarak_km
+            ?? ($p->jarak
+            ?? ($mitraObj->jarak_km
+            ?? ($mitraObj->jarak ?? null)));
+
+        if (is_numeric($rawJarak)) {
+            $jarakKm = (float) $rawJarak;
+        } elseif (is_string($rawJarak) && preg_match('/(\d+(?:[.,]\d+)?)/', $rawJarak, $jm)) {
+            $jarakKm = (float) str_replace(',', '.', $jm[1]);
+        } elseif (preg_match('/(\d+(?:[.,]\d+)?)\s*km/i', (string) $lokasiNama, $lm)) {
+            $jarakKm = (float) str_replace(',', '.', $lm[1]);
+        } else {
+            $jarakKm = 5.0;
+        }
 
         $products[] = [
             'id' => $p->id_produk ?? $p->id ?? null,
@@ -42,7 +85,7 @@
                 : '',
             'satuan' => '/kg',
             'waktu_ambil' => $waktuKategori,
-            'batas' => $jamStr !== '' ? 'Ambil s/d ' . $jamStr : 'Siap Diambil',
+            'batas' => $jamStr !== '' ? 'Ambil s/d ' . $jamStr : ('Siap Diambil (' . $waktuKategori . ')'),
             'gambar' => $p->foto_utama_url ?? asset('images/logo-foodrescue.png'),
             'url' => url('/produk/' . ($p->id_produk ?? $p->id ?? 1)),
         ];
@@ -707,8 +750,7 @@
                 <span class="fr-sort-label"><i data-lucide="arrow-up-down"></i> Urutkan:</span>
                 <select class="fr-sort-select" id="fr-sort-select">
                     <option value="newest">Terbaru Diunggah</option>
-                    <option value="asc">Harga Termurah</option>
-                    <option value="desc">Harga Termahal</option>
+                    <option value="oldest">Terlama Diunggah</option>
                 </select>
             </div>
         </div>

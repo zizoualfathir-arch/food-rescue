@@ -27,10 +27,18 @@ document.addEventListener('DOMContentLoaded', function () {
         gt20: { label: 'Radius > 20km', ok: d => d > 20 }
     };
 
-    const selectedCats = new Set();
-    let selectedRadius = null;
-    let selectedBiaya = 'Semua';
-    let selectedWaktu = 'Semua';
+    // State aktif (yang sudah diterapkan ke katalog)
+    const appliedCats = new Set();
+    let appliedRadius = null;
+    let appliedBiaya = 'Semua';
+    let appliedWaktu = 'Semua';
+
+    // State draft (pilihan di sidebar sebelum klik "Terapkan Filter")
+    const draftCats = new Set();
+    let draftRadius = null;
+    let draftBiaya = 'Semua';
+    let draftWaktu = 'Semua';
+
     let searchQuery = '';
     let sortBy = 'newest';
     let currentPage = 1;
@@ -45,6 +53,39 @@ document.addEventListener('DOMContentLoaded', function () {
     function getHarga(p) {
         if (typeof p.harga_angka === 'number') return p.harga_angka;
         return parseInt(String(p.harga || '0').replace(/\D/g, ''), 10) || 0;
+    }
+
+    function getJarakKm(p) {
+        if (typeof p.jarak_km === 'number' && !Number.isNaN(p.jarak_km)) {
+            return p.jarak_km;
+        }
+        const parsed = parseFloat(String(p.jarak_km ?? '').replace(',', '.'));
+        if (!Number.isNaN(parsed)) return parsed;
+
+        const match = String(p.lokasi || '').match(/(\d+(?:[.,]\d+)?)\s*km/i);
+        if (match) {
+            return parseFloat(match[1].replace(',', '.'));
+        }
+        return 5.0;
+    }
+
+    function getWaktuKategori(p) {
+        if (p.waktu_ambil) {
+            const w = String(p.waktu_ambil).trim().toLowerCase();
+            if (w === 'pagi' || w.includes('pagi')) return 'Pagi';
+            if (w === 'siang' || w.includes('siang')) return 'Siang';
+            if (w === 'sore' || w === 'malam' || w.includes('sore') || w.includes('malam')) return 'Sore';
+        }
+
+        const jamMatch = String(p.batas || '').match(/(\d{1,2})[:.](\d{2})/);
+        if (jamMatch) {
+            const jam = parseInt(jamMatch[1], 10);
+            if (jam < 11) return 'Pagi';
+            if (jam < 15) return 'Siang';
+            return 'Sore';
+        }
+
+        return 'Siang';
     }
 
     function addChip(label, onRemove) {
@@ -69,10 +110,10 @@ document.addEventListener('DOMContentLoaded', function () {
         chipsWrap.appendChild(chip);
     }
 
-    function syncPillStates() {
+    function syncDraftPills() {
         catPills.forEach(btn => {
             const catName = btn.dataset.cat;
-            const active = selectedCats.has(catName);
+            const active = draftCats.has(catName);
             btn.classList.toggle('is-active', active);
             btn.innerHTML = '';
             if (active) {
@@ -84,16 +125,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         const badge = document.getElementById('fr-cat-badge');
-        if (selectedCats.size > 0) {
-            badge.style.display = 'inline-block';
-            badge.textContent = selectedCats.size + ' Dipilih';
-        } else {
-            badge.style.display = 'none';
+        if (badge) {
+            if (draftCats.size > 0) {
+                badge.style.display = 'inline-block';
+                badge.textContent = draftCats.size + ' Dipilih';
+            } else {
+                badge.style.display = 'none';
+            }
         }
 
         radiusPills.forEach(btn => {
             const rKey = btn.dataset.radius;
-            const active = selectedRadius === rKey;
+            const active = draftRadius === rKey;
             btn.classList.toggle('is-active', active);
             const rawLabel = btn.dataset.label || btn.textContent.trim();
             btn.innerHTML = '';
@@ -106,38 +149,77 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         biayaPills.forEach(btn => {
-            btn.classList.toggle('is-active', btn.dataset.biaya === selectedBiaya);
+            btn.classList.toggle('is-active', btn.dataset.biaya === draftBiaya);
         });
 
         waktuPills.forEach(btn => {
-            btn.classList.toggle('is-active', btn.dataset.waktu === selectedWaktu);
+            const wKey = btn.dataset.waktu;
+            const active = draftWaktu === wKey;
+            btn.classList.toggle('is-active', active);
+            btn.innerHTML = '';
+            if (active && wKey !== 'Semua') {
+                const ico = document.createElement('i');
+                ico.setAttribute('data-lucide', 'check');
+                btn.appendChild(ico);
+            }
+            btn.appendChild(document.createTextNode(wKey));
         });
 
+        refreshIcons();
+    }
+
+    function syncAppliedChips() {
         const chipsWrap = document.getElementById('fr-filter-chips');
+        if (!chipsWrap) return;
         chipsWrap.innerHTML = '';
 
-        selectedCats.forEach(cat => {
-            addChip(cat, () => selectedCats.delete(cat));
+        appliedCats.forEach(cat => {
+            addChip(cat, () => {
+                appliedCats.delete(cat);
+                draftCats.delete(cat);
+            });
         });
-        if (selectedRadius && radiusDefs[selectedRadius]) {
-            addChip(radiusDefs[selectedRadius].label, () => { selectedRadius = null; });
-        }
-        if (selectedBiaya !== 'Semua') {
-            addChip('Biaya: ' + selectedBiaya, () => { selectedBiaya = 'Semua'; });
-        }
-        if (selectedWaktu !== 'Semua') {
-            addChip('Waktu: ' + selectedWaktu, () => { selectedWaktu = 'Semua'; });
+
+        if (appliedRadius && radiusDefs[appliedRadius]) {
+            const rKey = appliedRadius;
+            addChip(radiusDefs[rKey].label, () => {
+                appliedRadius = null;
+                if (draftRadius === rKey) draftRadius = null;
+            });
         }
 
-        const hasAnyFilter = selectedCats.size > 0 || Boolean(selectedRadius) || selectedBiaya !== 'Semua' || selectedWaktu !== 'Semua';
-        document.getElementById('fr-clear-filter-btn').style.display = hasAnyFilter ? 'inline-flex' : 'none';
+        if (appliedBiaya !== 'Semua') {
+            addChip('Biaya: ' + appliedBiaya, () => {
+                appliedBiaya = 'Semua';
+                draftBiaya = 'Semua';
+            });
+        }
+
+        if (appliedWaktu !== 'Semua') {
+            addChip('Waktu: ' + appliedWaktu, () => {
+                appliedWaktu = 'Semua';
+                draftWaktu = 'Semua';
+            });
+        }
+
+        const hasAnyFilter =
+            appliedCats.size > 0 ||
+            Boolean(appliedRadius) ||
+            appliedBiaya !== 'Semua' ||
+            appliedWaktu !== 'Semua';
+
+        const clearBtn = document.getElementById('fr-clear-filter-btn');
+        if (clearBtn) {
+            clearBtn.style.display = hasAnyFilter ? 'inline-flex' : 'none';
+        }
     }
 
     function renderPagination(totalPages) {
         const pageInfo = document.getElementById('fr-page-info');
         const btnsWrap = document.getElementById('fr-page-btns');
-        pageInfo.innerHTML = 'Menampilkan halaman <strong>' + currentPage + '</strong> dari <strong>' + Math.max(1, totalPages) + '</strong>';
+        if (!pageInfo || !btnsWrap) return;
 
+        pageInfo.innerHTML = 'Menampilkan halaman <strong>' + currentPage + '</strong> dari <strong>' + Math.max(1, totalPages) + '</strong>';
         btnsWrap.innerHTML = '';
 
         const prevBtn = document.createElement('button');
@@ -183,24 +265,24 @@ document.addEventListener('DOMContentLoaded', function () {
         let filtered = products
             .map((p, idx) => ({ p, idx }))
             .filter(({ p }) => {
-                if (selectedCats.size > 0) {
-                    const matched = Array.from(selectedCats).some(cat => {
+                if (appliedCats.size > 0) {
+                    const matched = Array.from(appliedCats).some(cat => {
                         const fn = catMatchers[cat];
                         return fn ? fn(p) : (p.kategori || '').toLowerCase().includes(cat.toLowerCase());
                     });
                     if (!matched) return false;
                 }
 
-                if (selectedRadius && radiusDefs[selectedRadius]) {
-                    const dist = typeof p.jarak_km === 'number' ? p.jarak_km : 5.0;
-                    if (!radiusDefs[selectedRadius].ok(dist)) return false;
+                if (appliedRadius && radiusDefs[appliedRadius]) {
+                    const dist = getJarakKm(p);
+                    if (!radiusDefs[appliedRadius].ok(dist)) return false;
                 }
 
                 const hargaVal = getHarga(p);
-                if (selectedBiaya === 'Donasi Gratis' && hargaVal > 0) return false;
-                if (selectedBiaya === 'Murah' && hargaVal <= 0) return false;
+                if (appliedBiaya === 'Donasi Gratis' && hargaVal > 0) return false;
+                if (appliedBiaya === 'Murah' && hargaVal <= 0) return false;
 
-                if (selectedWaktu !== 'Semua' && (p.waktu_ambil || 'Sore') !== selectedWaktu) {
+                if (appliedWaktu !== 'Semua' && getWaktuKategori(p) !== appliedWaktu) {
                     return false;
                 }
 
@@ -212,10 +294,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 return true;
             });
 
-        if (sortBy === 'asc') {
-            filtered.sort((a, b) => getHarga(a.p) - getHarga(b.p));
-        } else if (sortBy === 'desc') {
-            filtered.sort((a, b) => getHarga(b.p) - getHarga(a.p));
+        if (sortBy === 'oldest') {
+            filtered.sort((a, b) => b.idx - a.idx);
         } else {
             filtered.sort((a, b) => a.idx - b.idx);
         }
@@ -239,19 +319,39 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        document.getElementById('fr-shown-count').textContent = String(totalFiltered);
-        document.getElementById('fr-empty-state').style.display = totalFiltered === 0 ? 'block' : 'none';
+        const shownCountEl = document.getElementById('fr-shown-count');
+        if (shownCountEl) shownCountEl.textContent = String(totalFiltered);
 
-        syncPillStates();
+        const emptyStateEl = document.getElementById('fr-empty-state');
+        if (emptyStateEl) emptyStateEl.style.display = totalFiltered === 0 ? 'block' : 'none';
+
+        syncDraftPills();
+        syncAppliedChips();
         renderPagination(totalPages);
         refreshIcons();
     }
 
+    function applyDraftFilters() {
+        appliedCats.clear();
+        draftCats.forEach(cat => appliedCats.add(cat));
+        appliedRadius = draftRadius;
+        appliedBiaya = draftBiaya;
+        appliedWaktu = draftWaktu;
+        currentPage = 1;
+        render();
+    }
+
     function resetAll() {
-        selectedCats.clear();
-        selectedRadius = null;
-        selectedBiaya = 'Semua';
-        selectedWaktu = 'Semua';
+        appliedCats.clear();
+        appliedRadius = null;
+        appliedBiaya = 'Semua';
+        appliedWaktu = 'Semua';
+
+        draftCats.clear();
+        draftRadius = null;
+        draftBiaya = 'Semua';
+        draftWaktu = 'Semua';
+
         currentPage = 1;
         render();
     }
@@ -259,52 +359,57 @@ document.addEventListener('DOMContentLoaded', function () {
     catPills.forEach(btn => {
         btn.addEventListener('click', function () {
             const cat = this.dataset.cat;
-            if (selectedCats.has(cat)) {
-                selectedCats.delete(cat);
+            if (draftCats.has(cat)) {
+                draftCats.delete(cat);
             } else {
-                selectedCats.add(cat);
+                draftCats.add(cat);
             }
-            currentPage = 1;
-            render();
+            syncDraftPills();
         });
     });
 
     radiusPills.forEach(btn => {
         btn.addEventListener('click', function () {
             const r = this.dataset.radius;
-            selectedRadius = selectedRadius === r ? null : r;
-            currentPage = 1;
-            render();
+            draftRadius = draftRadius === r ? null : r;
+            syncDraftPills();
         });
     });
 
     biayaPills.forEach(btn => {
         btn.addEventListener('click', function () {
-            selectedBiaya = this.dataset.biaya;
-            currentPage = 1;
-            render();
+            draftBiaya = this.dataset.biaya;
+            syncDraftPills();
         });
     });
 
     waktuPills.forEach(btn => {
         btn.addEventListener('click', function () {
-            selectedWaktu = this.dataset.waktu;
-            currentPage = 1;
-            render();
+            draftWaktu = this.dataset.waktu;
+            syncDraftPills();
         });
     });
 
-    document.getElementById('fr-clear-filter-btn').addEventListener('click', resetAll);
-    document.getElementById('fr-apply-btn').addEventListener('click', function () {
-        render();
-        document.getElementById('fr-main-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const clearBtn = document.getElementById('fr-clear-filter-btn');
+    if (clearBtn) clearBtn.addEventListener('click', resetAll);
 
-    document.getElementById('fr-sort-select').addEventListener('change', function (e) {
-        sortBy = e.target.value;
-        currentPage = 1;
-        render();
-    });
+    const applyBtn = document.getElementById('fr-apply-btn');
+    if (applyBtn) {
+        applyBtn.addEventListener('click', function () {
+            applyDraftFilters();
+            const mainArea = document.getElementById('fr-main-area');
+            if (mainArea) mainArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    const sortSelect = document.getElementById('fr-sort-select');
+    if (sortSelect) {
+        sortSelect.addEventListener('change', function (e) {
+            sortBy = e.target.value;
+            currentPage = 1;
+            render();
+        });
+    }
 
     if (searchInput) {
         searchQuery = searchInput.value.trim().toLowerCase();
