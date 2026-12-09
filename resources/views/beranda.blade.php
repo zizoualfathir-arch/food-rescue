@@ -797,11 +797,11 @@
     <section id="unduh-app" class="app-banner">
         <div>
             <div class="hero-badge">
-                <i data-lucide="smartphone"></i> PESAN HARIAN LEBIH PRAKTIS
+                <i data-lucide="smartphone"></i> PESAN PAKAN LEWAT PONSEL
             </div>
             <h2 class="app-title">Makin Mudah Dapat Pakan Hemat Langsung dari Ponselmu</h2>
             <p class="app-desc">
-                Temukan stok pakan surplus terdekat, tanya penjual lewat chat, pesan dalam hitungan kg, lalu ambil dengan kode QR.
+                Temukan pakan surplus terdekat, pesan dalam hitungan kg, lalu ambil dengan kode QR.
             </p>
             <div class="store-buttons">
                 <a href="#" class="store-btn">
