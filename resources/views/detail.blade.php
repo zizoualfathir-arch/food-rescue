@@ -12,8 +12,9 @@
     $stokLabel = 'Sisa ' . (rtrim(rtrim(number_format($stokVal, 1, ',', '.'), '0'), ',') ?: 0) . ' kg';
     $hargaLabel = !is_null($produk) ? ('Rp' . number_format($produk->harga ?? 0, 0, ',', '.') . '/kg') : 'Rp0/kg';
 
-    $jamMulai = (!empty($produk?->mulai_pengambilan)) ? substr($produk->mulai_pengambilan, 0, 5) : null;
-    $jamBatas = (!empty($produk?->batas_pengambilan)) ? substr($produk->batas_pengambilan, 0, 5) : null;
+   /** @var \App\Models\Produk|null $produk */
+    $jamMulai = !empty($produk?->mulai_pengambilan) ? substr((string) $produk?->mulai_pengambilan, 0, 5) : null;
+    $jamBatas = !empty($produk?->batas_pengambilan) ? substr((string) $produk?->batas_pengambilan, 0, 5) : null;
     if ($jamMulai && $jamBatas) {
         $jadwalLabel = $jamMulai . ' - ' . $jamBatas . ' WIB Hari ini';
     } elseif ($jamBatas) {
@@ -29,12 +30,13 @@
         $namaProduk . ' dari ' . $namaToko . ' yang tersedia untuk diambil langsung sesuai jadwal. Pastikan memeriksa kondisi bahan saat pengambilan dan sesuaikan dengan kebutuhan ternak.'
     );
 
-    $kodeProduk = !is_null($produk?->id_produk) ? ('ID: FR-' . str_pad($produk->id_produk, 4, '0', STR_PAD_LEFT)) : 'ID: FR-0000';
+    $produkId = $produk?->id_produk;
+    $kodeProduk = !is_null($produkId) ? ('ID: FR-' . str_pad((string) $produkId, 4, '0', STR_PAD_LEFT)) : 'ID: FR-0000';
 
     $serupaItems = \App\Models\Produk::with(['kategori', 'mitra'])
         ->where('is_active', true)
-        ->when(!is_null($produk?->id_produk), function ($q) use ($produk) {
-            $q->where('id_produk', '!=', $produk->id_produk);
+        ->when(!is_null($produkId), function ($q) use ($produkId) {
+            $q->where('id_produk', '!=', $produkId);
         })
         ->latest('id_produk')
         ->take(5)
