@@ -274,7 +274,7 @@
                             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
                         </svg>
                     </a>
-                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-circle wa"><i data-lucide="message-circle"></i></a>
+                    <a href="https://wa.me/+62 895-1063-7836" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-circle wa"><i data-lucide="message-circle"></i></a>
                 </div>
             </div>
         </div>

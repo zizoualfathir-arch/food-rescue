@@ -216,6 +216,9 @@
 
 @php
     $oldKats = array_map('strval', (array) old('id_kategori', []));
+    $kategorisUnik = collect($kategoris ?? [])
+        ->unique(fn ($item) => strtolower(trim($item->nama_kategori)))
+        ->take(5);
 @endphp
 
 <div class="admin-backdrop" id="admin-backdrop"></div>
@@ -312,7 +315,7 @@
                                     <span class="multi-kat-arrow"><i data-lucide="chevron-down"></i></span>
                                 </div>
                                 <div class="multi-kat-menu" id="kat-menu">
-                                    @foreach ($kategoris as $kat)
+                                    @foreach ($kategorisUnik as $kat)
                                         <label class="multi-kat-option">
                                             <input type="checkbox" name="id_kategori[]"
                                                    value="{{ $kat->id_kategori }}"
