@@ -19,6 +19,17 @@
             border-radius: 8px;
             display: block;
         }
+        .search-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-icon svg.lucide {
+            width: 15px;
+            height: 15px;
+            color: #64748b;
+        }
+        /* Styling khusus tombol Login Admin agar serasi dengan navbar bawaan */
         .btn-admin-outline {
             display: inline-flex;
             align-items: center;
@@ -34,9 +45,33 @@
             transition: all 0.2s ease;
             white-space: nowrap;
         }
+        .btn-admin-outline svg.lucide {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
         .btn-admin-outline:hover {
             background-color: #F0FDF4;
             color: #0e3b20;
+        }
+        .footer-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-contact-list li svg.lucide {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .social-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-circle svg.lucide {
+            width: 16px;
+            height: 16px;
         }
     </style>
 </head>
@@ -53,17 +88,17 @@
             <nav class="nav-links">
                 <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'active' : '' }}">Beranda</a>
                 <a href="{{ url('/katalog') }}" class="{{ request()->is('katalog*') ? 'active' : '' }}">Katalog Pakan</a>
-                <a href="{{ url('/tentang-kami') }}" class="{{ request()->is('tentang-kami') ? 'active' : '' }}">Tentang Kami</a>
+                <a href="{{ url('/tentang-kami') }}" class="{{ request()->is('tentang-kami*') ? 'active' : '' }}">Tentang Kami</a>
             </nav>
 
             <div class="nav-actions">
                 <form action="{{ url('/katalog') }}" method="GET" class="nav-search">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari pakan, sayur afkir...">
+                    <span class="search-icon"><i data-lucide="search"></i></span>
+                    <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
                 </form>
                 <a href="{{ url('/#unduh-app') }}" onclick="const el = document.getElementById('unduh-app'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); return false; }" class="btn btn-primary-sm">Unduh Aplikasi</a>
                 <a href="{{ url('/admin/dashboard') }}" class="btn-admin-outline">
-                    <span>🔒</span> Login Admin
+                    <i data-lucide="log-in"></i> Login Admin
                 </a>
             </div>
         </div>
@@ -91,7 +126,7 @@
                 <h4>TAUTAN CEPAT</h4>
                 <ul>
                     <li><a href="{{ url('/') }}">Beranda</a></li>
-                    <li><a href="{{ url('/tentang-kami#cara-kerja') }}">Cara Kerja</a></li>
+                    <li><a href="{{ url('/tentang-kami#cara-kerja-tentang') }}">Cara Kerja</a></li>
                     <li><a href="{{ url('/katalog') }}">Katalog Pakan</a></li>
                     <li><a href="{{ url('/tentang-kami') }}">Tentang Kami</a></li>
                 </ul>
@@ -100,11 +135,10 @@
             <div class="footer-col">
                 <h4>KATEGORI PAKAN</h4>
                 <ul>
-                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Sayur & Buah')) }}">Sayur &amp; Buah</a></li>
-                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Ampas')) }}">Ampas</a></li>
-                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Campuran')) }}">Campuran</a></li>
-                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Nasi & Dapur')) }}">Nasi &amp; Dapur</a></li>
-                    <li><a href="{{ url('/katalog?kategori=' . urlencode('Roti Kering')) }}">Roti Kering</a></li>
+                    <li><a href="{{ url('/katalog') }}">Sayur &amp; Buah Afkir</a></li>
+                    <li><a href="{{ url('/katalog') }}">Ampas &amp; Hasil Olahan</a></li>
+                    <li><a href="{{ url('/katalog') }}">Roti &amp; Bakery</a></li>
+                    <li><a href="{{ url('/katalog') }}">Limbah Dapur</a></li>
                 </ul>
             </div>
 
@@ -112,12 +146,12 @@
                 <h4>HUBUNGI KAMI</h4>
                 <p class="footer-contact-desc">Punya pertanyaan atau ingin bergabung menjadi mitra penyuplai?</p>
                 <ul class="footer-contact-list">
-                    <li>✉️ halo@foodrescue.id</li>
-                    <li>📍 Bandar Lampung, Indonesia</li>
+                    <li><i data-lucide="mail"></i> halo@foodrescue.id</li>
+                    <li><i data-lucide="map-pin"></i> Bandar Lampung, Indonesia</li>
                 </ul>
                 <div class="footer-socials">
-                    <a href="#" aria-label="Instagram" class="social-circle ig">IG</a>
-                    <a href="#" aria-label="WhatsApp" class="social-circle wa">WA</a>
+                    <a href="#" aria-label="Instagram" class="social-circle ig"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp" class="social-circle wa"><i data-lucide="message-circle"></i></a>
                 </div>
             </div>
         </div>
@@ -132,5 +166,9 @@
         </div>
     </footer>
 
+ <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+    @stack('scripts')
+    </script>
 </body>
 </html>

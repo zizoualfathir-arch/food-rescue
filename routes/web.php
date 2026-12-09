@@ -16,8 +16,7 @@ Route::get('/', function () {
         ->latest('id_produk')
         ->get();
 
-    $totalKgDiselamatkan = Transaksi::where('status', '!=', 'dibatalkan')->sum('jumlah_kg');
-    $totalMitra = Mitra::where('is_active', true)->count();
+    $totalKgDiselamatkan = Transaksi::where('status', '!=', 'dibatalkan')->sum('jumlah_kg');$totalMitra = Mitra::where('is_active', true)->count();
 
     return view('beranda', compact('produks', 'totalKgDiselamatkan', 'totalMitra'));
 });
@@ -33,26 +32,27 @@ Route::get('/katalog', function () {
     return view('katalog', compact('produks', 'kategoris'));
 });
 
-Route::get('/produk/{slug?}', function ($slug = null) {
-    $produk = null;
+Route::get('/produk/{slug?}', function ($slug = null) {$produk = null;
 
-    if ($slug) {
-        $produk = Produk::with(['kategori', 'mitra'])
+    if ($slug) {$produk = Produk::with(['kategori', 'mitra'])
             ->where('id_produk', $slug)
             ->first();
 
-        if (!$produk) {
-            $produk = Produk::with(['kategori', 'mitra'])
+        if (!$produk) {$produk = Produk::with(['kategori', 'mitra'])
                 ->where('is_active', true)
                 ->get()
                 ->first(function ($item) use ($slug) {
-                    return \Illuminate\Support\Str::slug($item->nama_produk) === $slug;
+                    return \Illuminate\Support\Str::slug($item->nama_produk) ===$slug;
                 });
         }
     }
 
-    return view('detail', ['slug' => $slug, 'produk' => $produk]);
+    return view('detail', ['slug' => $slug, 'produk' =>$produk]);
 });
+
+Route::get('/tentang-kami', function () {
+    return view('tentang');
+})->name('tentang');
 
 // Login & Logout Admin
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -77,9 +77,4 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::get('/admin/produk/{id}/edit', [AdminController::class, 'editProduk'])->name('admin.produk.edit');
     Route::put('/admin/produk/{id}', [AdminController::class, 'updateProduk'])->name('admin.produk.update');
     Route::delete('/admin/produk/{id}', [AdminController::class, 'destroyProduk'])->name('admin.produk.destroy');
-});
-
-//tentang kami
-Route::get('/tentang-kami', function () {
-    return view('tentang-kami');
 });

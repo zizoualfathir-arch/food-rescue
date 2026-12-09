@@ -60,9 +60,17 @@
     .detail-crumb a {
         color: #374151;
         text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
     }
     .detail-crumb a:hover {
         color: #134E2B;
+    }
+    .detail-crumb svg.lucide {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
     }
     .detail-top-grid {
         display: grid;
@@ -96,9 +104,18 @@
         color: #134E2B;
         font-size: 11px;
         font-weight: 700;
-        padding: 4px 10px;
+        padding: 5px 11px;
         border-radius: 999px;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .surplus-badge svg.lucide {
+        width: 13px;
+        height: 13px;
+        color: #15803d;
+        flex-shrink: 0;
     }
     .thumb-row {
         display: grid;
@@ -144,6 +161,21 @@
         align-items: center;
         gap: 10px;
     }
+    .perk-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: #f0fdf4;
+        color: #134E2B;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .perk-icon svg.lucide {
+        width: 16px;
+        height: 16px;
+    }
     .perk-box strong {
         display: block;
         color: #111827;
@@ -167,8 +199,16 @@
         color: #15803d;
         font-size: 11px;
         font-weight: 700;
-        padding: 3px 10px;
+        padding: 4px 10px;
         border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .cat-pill-green svg.lucide {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
     }
     .code-id {
         font-size: 11px;
@@ -210,8 +250,18 @@
         color: #b45309;
         font-size: 11px;
         font-weight: 700;
-        padding: 2px 9px;
+        padding: 3px 9px;
         border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .stok-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d97706;
+        display: inline-block;
     }
     .schedule-line {
         display: flex;
@@ -219,6 +269,23 @@
         align-items: flex-start;
         font-size: 12px;
         margin-top: 10px;
+    }
+    .sched-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #134E2B;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+    .sched-icon svg.lucide {
+        width: 14px;
+        height: 14px;
     }
     .schedule-line strong {
         display: block;
@@ -248,6 +315,20 @@
         justify-content: center;
         flex-shrink: 0;
     }
+    .mitra-loc {
+        font-size: 11px;
+        color: #6b7280;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 2px;
+    }
+    .mitra-loc svg.lucide {
+        width: 12px;
+        height: 12px;
+        color: #15803d;
+        flex-shrink: 0;
+    }
     .mitra-footer-meta {
         margin-top: 10px;
         padding-top: 8px;
@@ -257,6 +338,18 @@
         align-items: center;
         font-size: 11px;
         color: #6b7280;
+    }
+    .mitra-verified {
+        color: #15803d;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .mitra-verified svg.lucide {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
     }
     .btn-pesan-app {
         width: 100%;
@@ -273,6 +366,11 @@
         justify-content: center;
         gap: 8px;
         text-decoration: none;
+    }
+    .btn-pesan-app svg.lucide {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
     .btn-pesan-app:hover {
         background: #0e3b20;
@@ -346,6 +444,19 @@
         align-items: flex-end;
         margin-bottom: 16px;
     }
+    .similar-all-link {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #134E2B;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .similar-all-link svg.lucide {
+        width: 13px;
+        height: 13px;
+    }
     .similar-grid {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -386,10 +497,27 @@
         flex-direction: column;
         flex-grow: 1;
     }
+    .sim-loc {
+        font-size: 10.5px;
+        color: #6b7280;
+        margin-bottom: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .sim-loc svg.lucide {
+        width: 11px;
+        height: 11px;
+        color: #15803d;
+        flex-shrink: 0;
+    }
     .sim-btn {
         margin-top: auto;
-        display: block;
-        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 100%;
         background: #134E2B;
         color: #ffffff;
         font-size: 11.5px;
@@ -397,6 +525,10 @@
         padding: 6px 0;
         border-radius: 999px;
         text-decoration: none;
+    }
+    .sim-btn svg.lucide {
+        width: 12px;
+        height: 12px;
     }
 
     @media (max-width: 960px) {
@@ -411,12 +543,12 @@
 
 <div class="detail-wrap">
     <div class="detail-crumb">
-        <a href="{{ url('/') }}">🏠 Beranda</a>
-        <span>›</span>
+        <a href="{{ url('/') }}"><i data-lucide="home"></i> Beranda</a>
+        <i data-lucide="chevron-right"></i>
         <a href="{{ url('/katalog') }}">Katalog Pakan</a>
-        <span>›</span>
+        <i data-lucide="chevron-right"></i>
         <span>{{ $kategoriNama }}</span>
-        <span>›</span>
+        <i data-lucide="chevron-right"></i>
         <strong style="color:#111827;">{{ $namaProduk }}</strong>
     </div>
 
@@ -427,7 +559,7 @@
                      src="{{ $imgUtama }}"
                      alt="{{ $namaProduk }}"
                      onerror="this.src='{{ asset('images/potongan-sayur.jpg') }}'">
-                <span class="surplus-badge">🌿 Surplus Hari Ini</span>
+                <span class="surplus-badge"><i data-lucide="leaf"></i> Surplus Hari Ini</span>
             </div>
 
             @if (count($daftarFoto) > 1)
@@ -446,14 +578,14 @@
 
             <div class="quick-perks">
                 <div class="perk-box">
-                    <span>🕒</span>
+                    <div class="perk-icon"><i data-lucide="clock"></i></div>
                     <div>
                         <strong>Ambil Hari Ini</strong>
                         <span>Langsung di Lokasi</span>
                     </div>
                 </div>
                 <div class="perk-box">
-                    <span>🛍️</span>
+                    <div class="perk-icon"><i data-lucide="shopping-bag"></i></div>
                     <div>
                         <strong>Bawa Wadah</strong>
                         <span>Sendiri</span>
@@ -464,7 +596,7 @@
 
         <div>
             <div class="meta-head-row">
-                <span class="cat-pill-green">🌿 {{ $kategoriNama }}</span>
+                <span class="cat-pill-green"><i data-lucide="leaf"></i> {{ $kategoriNama }}</span>
                 <span class="code-id">{{ $kodeProduk }}</span>
             </div>
 
@@ -478,11 +610,11 @@
             <div class="panel-box">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <strong style="font-size:12.5px; color:#111827;">Ketersediaan Stok</strong>
-                    <span class="stok-badge-amber">● {{ $stokLabel }}</span>
+                    <span class="stok-badge-amber"><span class="stok-dot"></span> {{ $stokLabel }}</span>
                 </div>
 
                 <div class="schedule-line">
-                    <span>🕒</span>
+                    <span class="sched-icon"><i data-lucide="clock"></i></span>
                     <div>
                         <strong>Jadwal Ambil Langsung</strong>
                         <span>{{ $jadwalLabel }}</span>
@@ -490,7 +622,7 @@
                 </div>
 
                 <div class="schedule-line">
-                    <span>⏳</span>
+                    <span class="sched-icon"><i data-lucide="hourglass"></i></span>
                     <div>
                         <strong>Batas Kualitas Terbaik</strong>
                         <span>Olah dalam 1–2 hari setelah pengambilan</span>
@@ -505,18 +637,18 @@
                         <div>
                             <div style="font-size:10px; font-weight:700; color:#15803d; text-transform:uppercase;">{{ $kategoriNama }}</div>
                             <strong style="font-size:13.5px; color:#111827;">{{ $namaToko }}</strong>
-                            <div style="font-size:11px; color:#6b7280;">📍 {{ $alamatToko }}</div>
+                            <div class="mitra-loc"><i data-lucide="map-pin"></i> {{ $alamatToko }}</div>
                         </div>
                     </div>
                 </div>
                 <div class="mitra-footer-meta">
-                    <span style="color:#15803d; font-weight:600;">✓ Mitra FoodRescue</span>
+                    <span class="mitra-verified"><i data-lucide="check-circle-2"></i> Mitra FoodRescue</span>
                     <span>Lokasi pengambilan sesuai toko</span>
                 </div>
             </div>
 
             <a href="{{ url('/#unduh-app') }}" class="btn-pesan-app">
-                ⬇ Pesan di Aplikasi
+                <i data-lucide="download"></i> Pesan di Aplikasi
             </a>
             <div class="app-sub-note">
                 Pemesanan dilakukan di aplikasi FoodRescue.<br>
@@ -568,7 +700,9 @@
                 <h3 style="font-size:18px; font-weight:800; color:#111827; margin:0 0 3px;">Pakan Serupa untuk Diselamatkan</h3>
                 <p style="font-size:11.5px; color:#6b7280; margin:0;">Pakan surplus aktif lainnya dari database FoodRescue.</p>
             </div>
-            <a href="{{ url('/katalog') }}" style="font-size:11.5px; font-weight:700; color:#134E2B; text-decoration:none;">Lihat Semua Pakan →</a>
+            <a href="{{ url('/katalog') }}" class="similar-all-link">
+                Lihat Semua Pakan <i data-lucide="arrow-right"></i>
+            </a>
         </div>
 
         @if ($serupaItems->count() > 0)
@@ -591,9 +725,11 @@
                                 <span style="color:#d97706; white-space:nowrap; flex-shrink:0;">Sisa {{ rtrim(rtrim(number_format($simStok, 1, ',', '.'), '0'), ',') ?: 0 }} kg</span>
                             </div>
                             <strong style="font-size:12.5px; color:#111827; margin-bottom:2px;">{{ $sim->nama_produk }}</strong>
-                            <div style="font-size:10.5px; color:#6b7280; margin-bottom:8px;">📍 {{ $simToko }}</div>
+                            <div class="sim-loc"><i data-lucide="map-pin"></i> {{ $simToko }}</div>
                             <div style="font-size:13px; font-weight:800; color:#111827; margin-bottom:8px;">Rp{{ number_format($sim->harga ?? 0, 0, ',', '.') }}/kg</div>
-                            <a href="{{ url('/produk/' . $sim->id_produk) }}" class="sim-btn">Detail →</a>
+                            <a href="{{ url('/produk/' . $sim->id_produk) }}" class="sim-btn">
+                                Detail <i data-lucide="arrow-right"></i>
+                            </a>
                         </div>
                     </article>
                 @endforeach
@@ -606,16 +742,7 @@
     </section>
 </div>
 
-<script>
-    function gantiFoto(src, btn) {
-        const mainImg = document.getElementById('main-detail-img');
-        if (mainImg) {
-            mainImg.src = src;
-        }
-        document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
-        if (btn) {
-            btn.classList.add('active');
-        }
-    }
-</script>
+@push('scripts')
+    <script src="{{ asset('js/detail.js') }}"></script>
+@endpush
 @endsection

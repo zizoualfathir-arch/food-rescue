@@ -119,3 +119,27 @@ body.admin-body { margin: 0; font-family: 'Inter', system-ui, sans-serif; backgr
     .admin-topbar { flex-direction: column; }
     .admin-search { width: 100%; }
 }
+
+/* Kunci ukuran & posisi menu sidebar admin agar tidak bergetar/loncat */
+.admin-nav a,
+.admin-nav a:hover,
+.admin-nav a.active {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    font-weight: 600 !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+/* Kunci ruang 17x17px sejak awal sebelum ikon Lucide selesai di-render */
+.admin-nav a i[data-lucide],
+.admin-nav a svg.lucide {
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px;
+    display: inline-block;
+    flex-shrink: 0;
+}
