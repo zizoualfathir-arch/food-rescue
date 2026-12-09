@@ -33,6 +33,7 @@
         .btn-admin-outline {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             padding: 8px 16px;
             border: 1.5px solid #134E2B;
@@ -73,6 +74,98 @@
             width: 16px;
             height: 16px;
         }
+
+        /* Navbar Mobile (Default Desktop disembunyikan) */
+        .mobile-menu-btn,
+        .mobile-nav-panel {
+            display: none;
+        }
+
+        @media (max-width: 860px) {
+            .nav-links,
+            .nav-actions {
+                display: none !important;
+            }
+            .nav-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                background: #ffffff;
+                color: #134E2B;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+            .mobile-menu-btn:hover {
+                background: #f0fdf4;
+            }
+            .mobile-menu-btn svg.lucide {
+                width: 20px;
+                height: 20px;
+            }
+            .mobile-nav-panel.open {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 14px 20px 20px;
+                background: #ffffff;
+                border-top: 1px solid #e5e7eb;
+                box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+            }
+            .mobile-search {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 9px 14px;
+                border: 1px solid #e2e8f0;
+                border-radius: 999px;
+                background: #f8fafc;
+                margin-bottom: 4px;
+            }
+            .mobile-search input {
+                width: 100%;
+                border: none;
+                outline: none;
+                background: transparent;
+                font-family: inherit;
+                font-size: 13px;
+                color: #0f172a;
+            }
+            .mobile-nav-link {
+                padding: 10px 12px;
+                border-radius: 10px;
+                color: #1e293b;
+                font-size: 14px;
+                font-weight: 600;
+                text-decoration: none;
+            }
+            .mobile-nav-link:hover,
+            .mobile-nav-link.active {
+                background: #f0fdf4;
+                color: #134E2B;
+            }
+            .mobile-nav-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-top: 6px;
+                padding-top: 12px;
+                border-top: 1px solid #f1f5f9;
+            }
+            .mobile-nav-actions .btn-primary-sm {
+                text-align: center;
+                justify-content: center;
+                padding: 10px 12px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -97,6 +190,29 @@
                     <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
                 </form>
                 <a href="{{ url('/#unduh-app') }}" onclick="const el = document.getElementById('unduh-app'); if (el) { el.scrollIntoView({ behavior: 'smooth' }); return false; }" class="btn btn-primary-sm">Unduh Aplikasi</a>
+                <a href="{{ url('/admin/dashboard') }}" class="btn-admin-outline">
+                    <i data-lucide="log-in"></i> Login Admin
+                </a>
+            </div>
+
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- DRAWER MENU MOBILE -->
+        <div class="mobile-nav-panel" id="mobile-nav-panel">
+            <form action="{{ url('/katalog') }}" method="GET" class="mobile-search">
+                <span class="search-icon"><i data-lucide="search"></i></span>
+                <input type="text" name="q" placeholder="Cari pakan, sayur afkir...">
+            </form>
+
+            <a href="{{ url('/') }}" class="mobile-nav-link {{ request()->is('/') ? 'active' : '' }}">Beranda</a>
+            <a href="{{ url('/katalog') }}" class="mobile-nav-link {{ request()->is('katalog*') ? 'active' : '' }}">Katalog Pakan</a>
+            <a href="{{ url('/tentang-kami') }}" class="mobile-nav-link {{ request()->is('tentang-kami*') ? 'active' : '' }}">Tentang Kami</a>
+
+            <div class="mobile-nav-actions">
+                <a href="{{ url('/#unduh-app') }}" id="mobile-unduh-link" class="btn btn-primary-sm">Unduh Aplikasi</a>
                 <a href="{{ url('/admin/dashboard') }}" class="btn-admin-outline">
                     <i data-lucide="log-in"></i> Login Admin
                 </a>
@@ -166,9 +282,8 @@
         </div>
     </footer>
 
- <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="{{ asset('js/app.js') }}"></script>
     @stack('scripts')
-    </script>
 </body>
 </html>

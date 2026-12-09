@@ -8,6 +8,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <style>
+        .brand-link { text-decoration: none; color: inherit; }
+        .brand-logo-img { width: 24px; height: 24px; object-fit: contain; }
+        .logout-form { margin-top: 10px; }
+
+        /* Penyesuaian ukuran & alignment ikon Lucide */
+        .admin-nav a { display: flex; align-items: center; gap: 10px; }
+        .admin-nav a svg.lucide { width: 17px; height: 17px; flex-shrink: 0; }
+        .chev { display: inline-flex; align-items: center; }
+        .chev svg.lucide { width: 15px; height: 15px; color: #64748b; }
+
+        .btn-logout-sidebar {
+            width: 100%; padding: 10px 12px; background: #fee2e2; color: #b91c1c;
+            border: 1px solid #fecaca; border-radius: 10px; font-family: inherit;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-logout-sidebar:hover { background: #fecaca; }
+        .btn-logout-sidebar svg.lucide { width: 16px; height: 16px; }
+
         .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
         .btn-back-produk {
             display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
@@ -15,6 +34,7 @@
             color: #334155 !important; font-size: 13px; font-weight: 500; text-decoration: none !important;
         }
         .btn-back-produk:hover { background: #f8fafc; }
+        .btn-back-produk svg.lucide { width: 16px; height: 16px; }
 
         .form-layout-grid { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 20px; align-items: start; }
         .left-form-card {
@@ -52,8 +72,9 @@
         .multi-kat-trigger.open { border-color: #0b4f2c; }
         .multi-kat-arrow {
             position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-            color: #64748b; pointer-events: none; font-size: 12px;
+            color: #64748b; pointer-events: none; display: inline-flex; align-items: center;
         }
+        .multi-kat-arrow svg.lucide { width: 15px; height: 15px; }
         .kat-placeholder { color: #94a3b8; font-size: 13px; }
         .kat-chip {
             background: #dcfce7; color: #14532d; font-size: 11.5px; font-weight: 600;
@@ -89,7 +110,8 @@
         }
         .side-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
         .side-card-head h3 { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
-        .side-card-head span { font-size: 12px; color: #94a3b8; font-weight: 500; }
+        .side-card-head span { font-size: 12px; color: #94a3b8; font-weight: 500; display: inline-flex; align-items: center; }
+        .side-card-head span svg.lucide { width: 16px; height: 16px; }
 
         .photo-preview-box {
             width: 100%; height: 155px; border-radius: 12px; overflow: hidden;
@@ -100,8 +122,10 @@
         .photo-preview-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
         .photo-empty-state {
             text-align: center; color: #94a3b8; font-size: 12px; padding: 16px;
-            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
         }
+        .photo-empty-state svg.lucide { width: 28px; height: 28px; color: #94a3b8; }
+
         .thumb-grid {
             display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px;
         }
@@ -114,9 +138,10 @@
         .thumb-remove {
             position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
             border-radius: 999px; border: none; background: rgba(15, 23, 42, 0.72);
-            color: #ffffff; font-size: 11px; line-height: 1; cursor: pointer;
+            color: #ffffff; cursor: pointer;
             display: flex; align-items: center; justify-content: center; padding: 0;
         }
+        .thumb-remove svg.lucide { width: 11px; height: 11px; }
         .thumb-remove:hover { background: #dc2626; }
 
         .btn-upload-outline {
@@ -125,6 +150,7 @@
             cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
         }
         .btn-upload-outline:hover { background: #f8fafc; }
+        .btn-upload-outline svg.lucide { width: 15px; height: 15px; }
 
         .catalog-preview-inner { border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; background: #ffffff; }
         .catalog-preview-media {
@@ -155,17 +181,23 @@
             font-size: 11.5px; font-weight: 500; padding: 9px 12px; border-radius: 10px;
             display: flex; align-items: center; gap: 7px;
         }
+        .status-icon-wrap { display: inline-flex; align-items: center; flex-shrink: 0; }
+        .status-icon-wrap svg.lucide { width: 15px; height: 15px; }
 
         .form-bottom-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 4px; }
         .btn-cancel-form {
             padding: 10px 18px; border: 1px solid #e2e8f0; border-radius: 10px;
             background: #ffffff; color: #334155 !important; font-size: 13px; font-weight: 600; text-decoration: none !important;
         }
+        .btn-cancel-form:hover { background: #f8fafc; }
         .btn-save-form {
             padding: 10px 18px; border: none; border-radius: 10px; background: #0b4f2c;
             color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
             display: inline-flex; align-items: center; gap: 7px;
         }
+        .btn-save-form:hover { background: #083b21; }
+        .btn-save-form svg.lucide { width: 15px; height: 15px; }
+
         .alert-err { background: #fee2e2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; }
 
         @media (max-width: 960px) { .form-layout-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } }
@@ -179,19 +211,19 @@
 
 <div class="admin-shell">
     <aside class="admin-sidebar">
-        <a href="{{ url('/') }}" class="admin-brand" style="text-decoration:none; color:inherit;">
+        <a href="{{ url('/') }}" class="admin-brand brand-link">
             <div class="admin-logo">
-                <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" style="width:24px; height:24px; object-fit:contain;">
+                <img src="{{ asset('images/logo-foodrescue.png') }}" alt="Logo FoodRescue" class="brand-logo-img">
             </div>
             <div><strong>FoodRescue</strong><small>Admin dashboard</small></div>
         </a>
 
         <div class="admin-nav-label">MENU UTAMA</div>
         <nav class="admin-nav">
-            <a href="{{ url('/admin/dashboard') }}">▦ Ringkasan</a>
-            <a href="{{ route('admin.produk.index') }}" class="active">▣ Manajemen Produk</a>
+            <a href="{{ url('/admin/dashboard') }}"><i data-lucide="layout-grid"></i> Ringkasan</a>
+            <a href="{{ route('admin.produk.index') }}" class="active"><i data-lucide="box"></i> Manajemen Produk</a>
             <a href="{{ url('/admin/transaksi') }}">
-                $ Riwayat Transaksi
+                <i data-lucide="receipt"></i> Riwayat Transaksi
                 @if (($transaksiMenunggu ?? 0) > 0)
                     <span class="nav-badge">{{ $transaksiMenunggu }}</span>
                 @endif
@@ -200,20 +232,20 @@
 
         <div class="admin-nav-label">PENGELOLAAN</div>
         <nav class="admin-nav">
-            <a href="{{ url('/admin/laporan') }}">📊 Laporan &amp; Analitik</a>
-            <a href="{{ url('/admin/pengguna') }}">👥 Kelola Pengguna</a>
+            <a href="{{ url('/admin/laporan') }}"><i data-lucide="bar-chart-3"></i> Laporan &amp; Analitik</a>
+            <a href="{{ url('/admin/pengguna') }}"><i data-lucide="users"></i> Kelola Pengguna</a>
         </nav>
 
         <div class="admin-user">
             <div class="admin-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'AD', 0, 2)) }}</div>
             <div><strong>{{ auth()->user()->name ?? 'Admin FoodRescue' }}</strong><small>Administrator</small></div>
-            <span class="chev">⇅</span>
+            <span class="chev"><i data-lucide="chevrons-up-down"></i></span>
         </div>
 
-        <form action="{{ route('logout') }}" method="POST" style="margin-top: 10px;">
+        <form action="{{ route('logout') }}" method="POST" class="logout-form">
             @csrf
-            <button type="submit" style="width: 100%; padding: 10px 12px; background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                🚪 Keluar
+            <button type="submit" class="btn-logout-sidebar">
+                <i data-lucide="log-out"></i> Keluar
             </button>
         </form>
     </aside>
@@ -224,7 +256,9 @@
                 <div class="admin-crumb">FoodRescue / Katalog / Tambah produk</div>
                 <h1 class="admin-title">Tambah detail produk</h1>
             </div>
-            <a href="{{ route('admin.produk.index') }}" class="btn-back-produk">← Kembali ke Produk</a>
+            <a href="{{ route('admin.produk.index') }}" class="btn-back-produk">
+                <i data-lucide="arrow-left"></i> Kembali ke Produk
+            </a>
         </div>
 
         @if ($errors->any())
@@ -259,7 +293,7 @@
                             <div class="multi-kat-wrap" id="kat-dropdown">
                                 <div class="multi-kat-trigger" id="kat-trigger">
                                     <span class="kat-placeholder" id="kat-placeholder">Pilih kategori</span>
-                                    <span class="multi-kat-arrow">▾</span>
+                                    <span class="multi-kat-arrow"><i data-lucide="chevron-down"></i></span>
                                 </div>
                                 <div class="multi-kat-menu" id="kat-menu">
                                     @foreach ($kategoris as $kat)
@@ -268,7 +302,7 @@
                                                    value="{{ $kat->id_kategori }}"
                                                    data-label="{{ $kat->nama_kategori }}"
                                                    class="kat-checkbox"
-                                                   {{ in_array((string) $kat->id_kategori,$oldKats, true) ? 'checked' : '' }}>
+                                                   {{ in_array((string) $kat->id_kategori, $oldKats, true) ? 'checked' : '' }}>
                                             <span>{{ $kat->nama_kategori }}</span>
                                         </label>
                                     @endforeach
@@ -355,7 +389,7 @@
 
                         <div class="photo-preview-box" id="photo-preview-box">
                             <div class="photo-empty-state" id="photo-empty-state">
-                                <span style="font-size:24px;">🖼️</span>
+                                <i data-lucide="image"></i>
                                 <span>Belum ada foto dipilih</span>
                             </div>
                             <img id="main-foto-preview" src="" alt="Preview Foto">
@@ -365,7 +399,7 @@
 
                         <input type="file" id="gambar-input" name="gambar[]" accept="image/jpeg,image/png,image/jpg,image/webp" multiple style="display:none;">
                         <button type="button" class="btn-upload-outline" id="btn-upload-foto" onclick="document.getElementById('gambar-input').click()">
-                            ↑ Unggah foto
+                            <i data-lucide="upload"></i> Unggah foto
                         </button>
                         <div class="f-help" style="margin-top:8px;">
                             Pilih hingga 5 foto. Klik thumbnail untuk melihat pratinjau foto utama.
@@ -375,7 +409,7 @@
                     <div class="side-card">
                         <div class="side-card-head">
                             <h3>Pratinjau katalog</h3>
-                            <span>🔖</span>
+                            <span><i data-lucide="eye"></i></span>
                         </div>
 
                         <div class="catalog-preview-inner">
@@ -403,14 +437,14 @@
                         </div>
 
                         <div id="status-note-box" class="status-note-active">
-                            <span id="status-note-icon">✓</span>
+                            <span id="status-note-icon" class="status-icon-wrap"><i data-lucide="check-circle-2"></i></span>
                             <span id="status-note-text">Produk akan aktif setelah disimpan.</span>
                         </div>
                     </div>
 
                     <div class="form-bottom-actions">
                         <a href="{{ route('admin.produk.index') }}" class="btn-cancel-form">Batalkan</a>
-                        <button type="submit" class="btn-save-form">💾 Simpan produk</button>
+                        <button type="submit" class="btn-save-form"><i data-lucide="save"></i> Simpan produk</button>
                     </div>
                 </div>
             </div>
@@ -418,8 +452,15 @@
     </main>
 </div>
 
+<script src="https://unpkg.com/lucide@latest"></script>
 <script>
 (function () {
+    function refreshIcons() {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    }
+
     const katTrigger = document.getElementById('kat-trigger');
     const katMenu = document.getElementById('kat-menu');
     const katCheckboxes = document.querySelectorAll('.kat-checkbox');
@@ -508,7 +549,9 @@
 
     function renderGallery() {
         counterLabel.textContent = selectedFiles.length + '/5 foto';
-        uploadBtn.textContent = selectedFiles.length > 0 ? '+ Tambah foto lagi' : '↑ Unggah foto';
+        uploadBtn.innerHTML = selectedFiles.length > 0
+            ? '<i data-lucide="plus"></i> Tambah foto lagi'
+            : '<i data-lucide="upload"></i> Unggah foto';
 
         if (selectedFiles.length === 0) {
             emptyState.style.display = 'flex';
@@ -518,6 +561,7 @@
             catImg.style.display = 'none';
             thumbGrid.style.display = 'none';
             thumbGrid.innerHTML = '';
+            refreshIcons();
             return;
         }
 
@@ -552,7 +596,7 @@
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
             delBtn.className = 'thumb-remove';
-            delBtn.innerHTML = '×';
+            delBtn.innerHTML = '<i data-lucide="x"></i>';
             delBtn.title = 'Hapus foto ini';
             delBtn.onclick = (e) => {
                 e.stopPropagation();
@@ -567,6 +611,8 @@
             item.appendChild(delBtn);
             thumbGrid.appendChild(item);
         });
+
+        refreshIcons();
     }
 
     if (gambarInput) {
@@ -604,15 +650,18 @@
             const text = document.getElementById('status-note-text');
             if (activeToggle.checked) {
                 box.className = 'status-note-active';
-                icon.textContent = '✓';
+                icon.innerHTML = '<i data-lucide="check-circle-2"></i>';
                 text.textContent = 'Produk akan aktif setelah disimpan.';
             } else {
                 box.className = 'status-note-inactive';
-                icon.textContent = '•';
+                icon.innerHTML = '<i data-lucide="eye-off"></i>';
                 text.textContent = 'Produk tidak ditayangkan setelah disimpan.';
             }
+            refreshIcons();
         });
     }
+
+    refreshIcons();
 })();
 </script>
 
